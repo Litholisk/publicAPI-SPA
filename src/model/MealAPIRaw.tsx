@@ -1,3 +1,4 @@
+//represents raw data gathered from the meal API
 export interface MealAPIRaw {
 
     idMeal: number;
