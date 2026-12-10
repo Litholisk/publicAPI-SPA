@@ -1,0 +1,105 @@
+.smart{
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    align-items: center;
+    gap: 40px;
+    padding: 60px 8%;
+    background-color: #f4f6ed;
+}
+.smart-tagline {
+    color: #56815b;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.smart-content h1 {
+    color: #203e2b;
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 16px 0;
+}
+
+.smart-description {
+    color: #666666;
+    font-size: 18px;
+    line-height: 1.6;
+}
+.smart-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.primary-button {
+    background-color: #2d5a3d;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: #2d5a3d;
+    border: 1px solid #2d5a3d;
+    padding: 14px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.smart-image img {
+    width: 80%;
+    height: auto;
+    max-width: 100%;
+    border-radius: 30px;
+    display: block;
+}
+.smart-image{
+    border-radius : 40px;
+    overflow: hidden;
+}
+.features-section h2 {
+    font-size: 32px;
+    color: #203e2b;
+    margin-bottom: 12px;
+}
+
+.features-description {
+    color: #666666;
+    margin-bottom: 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+.hero-buttons a {
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .smart {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+        gap: 24px;
+    }
+
+    .smart-content h1 {
+        font-size: 32px;
+    }
+}
+
+.features-section {
+    padding: 60px 8%;
+    text-align: center;
+    background-color: #f8faf5;
+}
+
