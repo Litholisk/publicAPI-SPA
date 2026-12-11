@@ -37,8 +37,8 @@ async function cleanMealByName(name: string): Promise<Meal> {
         strSource: data.strSource,
         strImageSource: data.strImageSource,
         strCreativeCommonsConfirmed: data.strCreativeCommonsConfirmed,
-        dateModified: new Date(data.dateModified),
+        dateModified: new Date(data.dateModified)
 
-    }};
+    };
 
-}
+}}
