@@ -5,13 +5,19 @@ async function cleanMealByName(name: string): Promise<Meal> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
-    const response = await fetch(`www.themealdb.com/api/json/v1/1/search.php?s=${name}`);
+    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${name}`);
 
     if (!response.ok) {
         throw new Error(`Meal not found (Status: ${response.status})`);
     }
 
-    const data: MealAPIRaw = await response.json();
+    const json: { meals: MealAPIRaw[] | null } = await response.json();
+
+    if (!json.meals || json.meals.length === 0) {
+        throw new Error(`No meal found for "${name}"`);
+    }
+
+    const data = json.meals[0];
     
     for (let i = 1; i <= 20; i++) {
         const ingr = data[`strIngredient${i}` as keyof MealAPIRaw] as string | null;
@@ -19,6 +25,7 @@ async function cleanMealByName(name: string): Promise<Meal> {
             const measure = data[`strMeasure${i}` as keyof MealAPIRaw] as string | null;
             strIngredients.push(ingr.trim());
             strMeasures.push(measure?.trim() ?? "");
+        }
     }
 
     return {
@@ -41,4 +48,4 @@ async function cleanMealByName(name: string): Promise<Meal> {
 
     };
 
-}}
+}
