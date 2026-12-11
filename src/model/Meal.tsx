@@ -1,3 +1,4 @@
+//represents a cleaned response from the meal API
 export interface Meal {
     
     idMeal: number;
