@@ -1,6 +1,7 @@
 import type {User, StoredUser} from "../model/User";
 
 const USERS_KEY = "chef_cherie_users";
+const SESSION_KEY = "chef_cherie_session";
 
 // : StoredUser[] -> Returns an array of stored users. 
 // localStorage.getItem() -> Retrieves stored data from the browser
@@ -62,4 +63,48 @@ export async function register(
         email: newUser.email
     };
 
+}
+export async function login(email: string, password: string) : Promise<User>{
+    
+    const normalizedEmail = email.trim().toLocaleLowerCase();
+    
+    const users = getUsers();
+    
+    const user = users.find(user => user.email === normalizedEmail);
+
+    if(!user){
+        throw new Error("Invalid email or password.");
+    }
+
+    const passwordHash = await hashPassword(password);
+
+    if(user.passwordHash != passwordHash){
+        throw new Error("Invalid email or password.");
+    }
+
+    return {
+        id: user.id,
+        fullName: user.fullName,
+        email: user.email
+    }
+}
+export function saveSession(user : User):void{
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+}
+export function getSession(): User | null {
+    const session = sessionStorage.getItem(SESSION_KEY);
+
+    if(!session){
+        return null;
+    }
+    try{
+        return JSON.parse(session) as User;
+    } catch {
+        sessionStorage.removeItem(SESSION_KEY);
+        return null;
+    }
+}
+
+export function clearSession() : void {
+    sessionStorage.removeItem(SESSION_KEY);
 }
