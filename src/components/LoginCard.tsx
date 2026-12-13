@@ -2,7 +2,7 @@ import {Link, useNavigate} from 'react-router-dom';
 import '../styles/Auth.css';
 import {useState} from 'react'
 import type {FormEvent} from 'react'
-import {login} from "../services/authService.ts";
+import {useAuth} from "../hooks/useAuth";
 
 function LoginCard(){
     const [email, setEmail] = useState("");
@@ -10,6 +10,7 @@ function LoginCard(){
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate(); //redirects the user after login
+    const {login} = useAuth();
 
     async function handleLogin(event: FormEvent<HTMLFormElement>) {
         event.preventDefault(); // prevents the browser from refreshing
