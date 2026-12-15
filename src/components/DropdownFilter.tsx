@@ -1,5 +1,5 @@
 interface DropdownFilterProps<T> {
-    options: T[];
+    options: Promise<T[]>;
     setFilter: (filter: T[]) => void;
 }
 
