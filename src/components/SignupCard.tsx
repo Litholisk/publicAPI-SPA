@@ -1,6 +1,7 @@
 import { useState } from "react";
+import {register} from "../services/authService";
 import type { FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles/Auth.css";
 
 function SignupCard() {
@@ -10,14 +11,20 @@ function SignupCard() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
+    const navigate = useNavigate();
 
-    function handleSignup(event: FormEvent<HTMLFormElement>) {
+    async function handleSignup(event: FormEvent<HTMLFormElement>) {
 
     event.preventDefault();
 
+    if(isLoading){
+        return;
+    }
+
     setError("");
 
-    if (fullName.trim() === "") {
+    if (!fullName.trim()) {
         setError("Please enter your full name.");
         return;
     }
@@ -31,8 +38,16 @@ function SignupCard() {
         setError("Passwords do not match.");
         return;
     }
+    try{setIsLoading(true); 
+        await register(fullName, email, password); 
+        navigate("/login");
+    }catch(error){
+        setError(error instanceof Error ? error.message : "Registration failed. Please try again.");
+    }finally{
+        setIsLoading(false);
+    }
 
-    console.log("Signup validation successful");
+   // console.log("Signup validation successful");
 }
 return (
     <div className="auth-card">
@@ -112,8 +127,8 @@ return (
                 </p>
             )}
 
-            <button type="submit" className="auth-button">
-                Create Account
+            <button type="submit" className="auth-button" disabled={isLoading}>
+                {isLoading ? "Creating account..." : "Sign Up"}
             </button>
 
         </form>
