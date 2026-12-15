@@ -1,7 +1,9 @@
 import '../styles/Navbar.css'
 import { NavLink} from 'react-router-dom';
+import {useAuth} from '../hooks/useAuth';
 
 function Navbar(){
+    const {user, isAuthenticated, logout} = useAuth();
     return (
         <nav className="navbar">
             <h2 className="navbar-logo">
@@ -13,7 +15,16 @@ function Navbar(){
                 <li><NavLink to="/kitchen">Kitchen</NavLink></li>
                 <li><NavLink to="/favorites">Favorites</NavLink></li>
             </ul>
-            <NavLink to="/login" className="login-button">Login</NavLink>
+            {isAuthenticated ? (
+                <div className="navbar-auth">
+                    <span className="navbar-user">
+                        Welcome, {user?.fullName}   
+                    </span>
+                    <button type="button" className="logout-button" onClick={logout}>Logout</button>
+                </div>) : (
+                    <NavLink to="/login" className="login-button">Login</NavLink>
+                )
+                }
         </nav>
     
     )

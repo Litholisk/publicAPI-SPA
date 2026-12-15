@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DropdownFilter from "../components/DropdownFilter";
 import SearchBar from "../components/SearchBar";
 import type { Meal } from "../model/Meal";
 import MealSearchService from "../services/MealSearchService";
@@ -18,9 +19,9 @@ function RecipesPage () {
             <h1>Discover new recipes</h1>
 
             <SearchBar<Meal> searchService={MealSearchService} setResults={setRecipeSearchResults} />
-            {/* <DropdownFilter options={} setFilter={setCategoriesFilter} /> */}
-            {/* <DropdownFilter options={} setFilter={setCuisineFilter} /> */}
-            {/* <DropdownFilter options={} setFilter={setIngredientsFilter} /> */}
+            <DropdownFilter<string> options={[]} setFilter={setCategoriesFilter} />
+            <DropdownFilter<string> options={[]} setFilter={setCuisineFilter} />
+            <DropdownFilter<string> options={[]} setFilter={setIngredientsFilter} />
             {/* <SearchResultsGrid /> */}
         </>
     )
