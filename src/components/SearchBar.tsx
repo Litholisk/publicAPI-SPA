@@ -7,8 +7,15 @@ function SearchBar<T>({searchService, setResults}: SearchProps<T>) {
     // take user input (string)
     
     return (
-        <>
-        </>
+        <div>
+            <form>
+                <input type="text" placeholder="Search for your recipe...">
+                </input>
+                <button>
+                    Search
+                </button>
+            </form>
+        </div>
     );
 }
 
