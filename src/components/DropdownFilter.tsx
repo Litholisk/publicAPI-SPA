@@ -9,28 +9,31 @@ interface Option {
 
 interface MySelectProps {
     options: Option[]
-    selectedValue: Option | string | null
+    selectedValue: Option | string[] | null
     onChange: (value: any) => void
 }
 
 const MySelect = ({ options, selectedValue, onChange }: MySelectProps) => (
-    <DynamicSelect options={options} value={selectedValue} onChange={onChange} />
+    <DynamicSelect options={options} value={selectedValue} onChange={onChange} multiple/>
 )
 
 
 interface DropdownFilterProps {
     options: string[]
-    setFilter: (selected: string[]) => void;
+    setFilter: (value: string[]) => void
 }
 
 function DropdownFilter({options, setFilter}: DropdownFilterProps) {
-    const [selected, setSelected] = useState<Option | string | null>(null)
+    const [selected, setSelected] = useState<Option | string[] | null>(null)
 
     const selectOptions: Option[] = options.map((o) => ({ value: o, label: o }))
 
-    const handleChange = (val: any) => {
-        setSelected(val)
-        setFilter(typeof val === 'object' && val !== null ? val.value : val)
+    const handleChange = (vals: any) => {
+        const values: string[] = Array.isArray(vals)
+            ? vals.map((v) => (typeof v === 'object' && v !== null ? v.value : v))
+            : []
+        setSelected(values)
+        setFilter(values)
     }
     return (
         <div>
