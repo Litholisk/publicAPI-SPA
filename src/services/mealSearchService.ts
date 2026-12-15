@@ -1,10 +1,10 @@
 import type { Meal } from "../model/Meal";
 
-function MealSearchService(): Meal[] {
+function mealSearchService(input: string): Meal[] {
 
 
 
     return []; // base case: no results found
 }
 
-export default MealSearchService;
+export default mealSearchService;

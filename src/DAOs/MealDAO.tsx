@@ -1,8 +1,8 @@
+import type { Area } from "../model/Area";
+import type { Category } from "../model/Category";
+import type { Ingredient } from "../model/Ingredient";
 import type { Meal } from "../model/Meal";
 import type { MealAPIRaw } from "../model/MealAPIRaw";
-import type { Category } from "../model/Category";
-import type { Area } from "../model/Area";
-import type { Ingredient } from "../model/Ingredient";
 
 async function getMealByName(name: string): Promise<Meal> {
     const strIngredients: string[] = [];
@@ -361,7 +361,7 @@ async function getMealsByArea(area: string): Promise<Meal[]> {
 
 }
 
-async function getAllCategories(): Promise<string[]> {
+export async function getAllCategories(): Promise<string[]> {
     const strCategories: string[] = [];
 
     const response = await fetch(`themealdb.com/api/json/v1/1/categories.php`);
@@ -383,7 +383,7 @@ async function getAllCategories(): Promise<string[]> {
 
 }
 
-async function getAllAreas(): Promise<string[]> {
+export async function getAllAreas(): Promise<string[]> {
     const strAreas: string[] = [];
 
     const response = await fetch(`themealdb.com/api/json/v1/1/list.php?a=list`);
@@ -427,7 +427,7 @@ async function getAllCountries(): Promise<string[]> {
 
 }
 
-async function getAllIngredients(): Promise<Ingredient[]> {
+export async function getAllIngredients(): Promise<Ingredient[]> {
     const strIngredients: string[] = [];
 
     const response = await fetch(`themealdb.com/api/json/v1/1/list.php?i=list`);

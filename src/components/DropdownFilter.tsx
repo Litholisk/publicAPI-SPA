@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import DynamicSelect from 'react-dynamic-select'
 
 // Your wrapper (as in your snippet)
