@@ -19,13 +19,15 @@ const MySelect = ({ options, selectedValue, onChange }: MySelectProps) => (
 
 
 interface DropdownFilterProps {
-    options: string[]
+    options: string[];
     setFilter: (value: string[]) => void
 }
 
-function DropdownFilter({options, setFilter}: DropdownFilterProps) {
+async function DropdownFilter({options, setFilter}: DropdownFilterProps) {
     const [selected, setSelected] = useState<Option | string[] | null>(null)
+    const [isLoading, setIsLoading] = useState<boolean>();
 
+    const optionsValue = await options;
     const selectOptions: Option[] = options.map((o) => ({ value: o, label: o }))
 
     const handleChange = (vals: any) => {
