@@ -1,8 +1,9 @@
-import {Routes, Route} from 'react-router-dom'
-import HomePage from './pages/HomePage.tsx'
-import Navbar from './components/Navbar.tsx'
+import { Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer.tsx'
+import Navbar from './components/Navbar.tsx'
+import HomePage from './pages/HomePage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
+import RecipesPage from './pages/RecipesPage.tsx'
 import SignupPage from './pages/SignupPage.tsx'
 
 function App() {
@@ -11,7 +12,7 @@ function App() {
       <Navbar/>
       <Routes>
         <Route path="/" element={<HomePage/>}/>
-        <Route path="/recipes" element={<h1>Recipes Page</h1>} />
+        <Route path="/recipes" element={<RecipesPage/>} />
         <Route path="/kitchen" element={<h1>My Kitchen Page</h1>} />
         <Route path="/favorites" element={<h1>Favorites Page</h1>} />
         <Route path="/login" element={<LoginPage/>} />
