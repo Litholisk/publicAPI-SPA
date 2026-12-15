@@ -10,3 +10,8 @@
 .search-button:hover {
     background-color: #1e402b;
 }
+
+.search-bar {
+    border: none;
+    display: inline;
+}
