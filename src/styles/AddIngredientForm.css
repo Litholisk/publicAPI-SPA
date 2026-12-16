@@ -1,0 +1,182 @@
+
+
+.add-ingredient-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+
+.add-ingredient-form h2 {
+    grid-column: 1 / -1;
+    font-size: 24px;
+    font-weight: 600;
+    color: #26332b;
+    margin: 0 0 4px;
+}
+
+
+.ingredient-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ingredient-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+
+.ingredient-form-group input,
+.ingredient-form-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #374151;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.ingredient-form-group input::placeholder {
+    color: #9ca3af;
+}
+
+.ingredient-form-group select {
+    cursor: pointer;
+}
+
+
+.ingredient-form-group input:focus,
+.ingredient-form-group select:focus {
+    outline: none;
+    border-color: #52734d;
+    box-shadow: 0 0 0 3px rgba(82, 115, 77, 0.15);
+}
+
+
+.add-ingredient-button {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #52734d;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-ingredient-button:hover {
+    background-color: #405d3c;
+}
+
+.add-ingredient-button:active {
+    background-color: #344d31;
+}
+
+.add-ingredient-button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+
+.cancel-edit-button {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: #4b5563;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cancel-edit-button:hover {
+    background-color: #f3f4f6;
+}
+
+
+.add-ingredient-button:focus-visible,
+.cancel-edit-button:focus-visible {
+    outline: 3px solid #a3b899;
+    outline-offset: 3px;
+}
+
+
+.add-ingredient-form .ingredient-error {
+    grid-column: 1 / -1;
+    padding: 12px 16px;
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+@media screen and (max-width: 900px) {
+
+    .add-ingredient-form {
+        padding: 22px;
+        gap: 16px;
+    }
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .add-ingredient-form {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .add-ingredient-form h2 {
+        font-size: 20px;
+    }
+
+    .ingredient-form-group input,
+    .ingredient-form-group select {
+        font-size: 16px;
+    }
+
+    .add-ingredient-button,
+    .cancel-edit-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ingredient-form-group input,
+    .ingredient-form-group select,
+    .add-ingredient-button,
+    .cancel-edit-button {
+        transition: none;
+    }
+}
