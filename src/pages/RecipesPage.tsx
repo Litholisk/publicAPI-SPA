@@ -3,7 +3,7 @@ import DropdownFilter from "../components/DropdownFilter";
 import SearchBar from "../components/SearchBar";
 import { useFilterOptions } from "../hooks/useFilterOptions";
 import { useMealSearch } from "../hooks/useMealSearch";
-import { type MealSearchCriteria } from "../model/ModelSearchCriteria";
+import { type MealSearchCriteria } from "../model/MealSearchCriteria";
 
 function RecipesPage () {
     const [searchCriteria, setSearchCriteria] = useState<MealSearchCriteria>({ query: "", categories: [], areas: [], ingredients: [] });

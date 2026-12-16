@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
+import type { MealSearchCriteria } from "../model/MealSearchCriteria";
 import type { MealSummary } from "../model/MealSummary";
-import type { MealSearchCriteria } from "../model/ModelSearchCriteria";
 import { search } from "../services/mealSearchService";
 
 export function useMealSearch(criteria: MealSearchCriteria) {
