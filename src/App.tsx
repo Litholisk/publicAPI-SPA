@@ -10,8 +10,6 @@ import LoginPage from './pages/LoginPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
 import RecipesPage from './pages/RecipesPage.tsx'
 import SignupPage from './pages/SignupPage.tsx'
-import KitchenPage from './pages/KitchenPage.tsx';
-import FavoritesPage from './pages/FavoritesPage.tsx'
 
 function App() {
   return(
