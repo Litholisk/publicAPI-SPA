@@ -37,7 +37,7 @@ interface AddIngredientFormProps {
 
 function AddIngredientForm({userId, onIngredientAdded, editingIngredient, onCancel} : AddIngredientFormProps){
 
-    const [name, setName] = useState(editIngredient?.name ?? "");
+    const [name, setName] = useState(editingIngredient?.name ?? "");
     const [quantity, setQuantity] = useState(editingIngredient?.quantity.toString() ??"1");
     const [unit, setUnit] = useState<IngredientUnit>(editingIngredient?.unit ?? "pcs");
     const [category, setCategory] = useState<IngredientCategory>(editingIngredient?.category ?? "Other");
@@ -95,7 +95,7 @@ function AddIngredientForm({userId, onIngredientAdded, editingIngredient, onCanc
 
             {error && (<p className="ingredient-error" role="alert">{error}</p>)}
 
-            <button type="submit" className="add-ingredient-button">{editingIngredient ? "Save Changes" : "Add Ingredients"}</button>
+            <button type="submit" className="add-ingredient-button">{editingIngredient ? "Save Changes" : "Add Ingredient"}</button>
             {editingIngredient && (<button type="button" className="cancel-edit-button" onClick={onCancel}>Cancel</button>)}
         </form>
     );

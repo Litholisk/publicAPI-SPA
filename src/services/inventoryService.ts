@@ -60,7 +60,7 @@ export function updateQuantity(
         const ingredient = ingredients.find(item => item.id === ingredientId && item.userId === userId);
 
         if(!ingredient){
-            throw new Error ("ingredient not found.");
+            throw new Error ("Ingredient not found.");
         }
 
         const newQunatity = ingredient.quantity + change;
