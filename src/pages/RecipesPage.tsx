@@ -1,45 +1,23 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import DropdownFilter from "../components/DropdownFilter";
 import SearchBar from "../components/SearchBar";
-import { getAllAreas, getAllCategories, getAllIngredients } from "../DAOs/MealDAO";
-import type { Meal } from "../model/Meal";
+import { useFilterOptions } from "../hooks/useFilterOptions";
+import { useMealSearch } from "../hooks/useMealSearch";
+import { type MealSearchCriteria } from "../model/ModelSearchCriteria";
 
 function RecipesPage () {
-    const [searchResults, setSearchResults] = useState<Meal[]>([]);
-    const [categories, setCategories] = useState<string[]>([]);
-    const [cuisines, setCuisines] = useState<string[]>([]);
-    const [ingredients, setIngredients] = useState<string[]>([]);
-
-    const [categoriesFilter, setCategoriesFilter] = useState<string[]>([]);
-    const [cuisineFilter, setCuisineFilter] = useState<string[]>([]);
-    const [ingredientsFilter, setIngredientsFilter] = useState<string[]>([]);
-
-    useEffect(() => {
-        let ignore: boolean = false;
-
-        Promise.allSettled([getAllCategories(), getAllAreas(), getAllIngredients()])
-            .then(([categories, cuisines, ingredients]) => {
-                if (ignore) return;
-                if (categories.status == "fulfilled") 
-                    setCategories(categories.value);
-                if (cuisines.status == "fulfilled") 
-                    setCuisines(cuisines.value);
-                if (ingredients.status == "fulfilled") 
-                    setIngredients(ingredients.value);
-            })
-            .catch(err => console.error("Failed to load filter: ", err));
-
-        return () => { ignore = true; };
-    }, []);
+    const [searchCriteria, setSearchCriteria] = useState<MealSearchCriteria>({ query: "", categories: [], areas: [], ingredients: [] });
+    const { options } = useFilterOptions();
+    const { results, loading, error } = useMealSearch(searchCriteria);
 
     return (
         <>
             <h1>Discover new recipes</h1>
 
-            <SearchBar<Meal> setResults={setSearchResults} />
-            <DropdownFilter options={categories} setFilter={setCategoriesFilter} />
-            <DropdownFilter options={cuisines} setFilter={setCuisineFilter} />
-            <DropdownFilter options={ingredients} setFilter={setIngredientsFilter} />
+            <SearchBar setQuery={q => setSearchCriteria(c => ({ ...c, query: q }))} />
+            <DropdownFilter label="Categories" options={options.categories} onChange={selected => setSearchCriteria(c => ({ ...c, categories: selected}))} />
+            <DropdownFilter label="Cuisines" options={options.areas} onChange={selected => setSearchCriteria(c => ({ ...c, areas: selected}))} />
+            <DropdownFilter label="Ingredients" options={options.ingredients} onChange={selected => setSearchCriteria(c => ({ ...c, ingredients: selected}))} />
             {/* <SearchResultsGrid items={results} /> */}
         </>
     )

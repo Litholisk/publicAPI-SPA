@@ -19,33 +19,30 @@ const MySelect = ({ options, selectedValue, onChange }: MySelectProps) => (
 
 
 interface DropdownFilterProps {
+    label: string;
     options: string[];
-    setFilter: (value: string[]) => void;
+    onChange: (selected: string[]) => void;
 }
 
-function DropdownFilter({options, setFilter}: DropdownFilterProps) {
-    const [selected, setSelected] = useState<Option | string[] | null>(null)
-    const [isLoading, setIsLoading] = useState<boolean>();
+function DropdownFilter({ label, options, onChange }: DropdownFilterProps) {
+    const [selected, setSelected] = useState<string[]>([]);
 
-    const selectOptions: Option[] = options.map((o) => ({ value: o, label: o }))
+    const selectOptions: Option[] = options.map(o => ({ value: o, label: o }));
 
-    const handleChange = (vals: any) => {
+    const handleChange = (vals: unknown) => {
         const values: string[] = Array.isArray(vals)
-            ? vals.map((v) => (typeof v === 'object' && v !== null ? v.value : v))
-            : []
-        setSelected(values)
-        setFilter(values)
-    }
+            ? vals.map(v => (typeof v === "object" && v !== null ? v.value : v))
+            : [];
+        setSelected(values);
+        onChange(values);   // report the selection
+    };
+
     return (
         <div>
-            <label className="drop">Select Options Here: </label>
-            <MySelect
-                options={selectOptions}
-                selectedValue={selected}
-                onChange={handleChange}
-            />
+            <label className="drop">{label}</label>
+            <MySelect options={selectOptions} selectedValue={selected} onChange={handleChange} />
         </div>
-    )
+    );
 }
 
 export default DropdownFilter;
