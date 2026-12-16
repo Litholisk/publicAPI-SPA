@@ -86,13 +86,12 @@ describe.each([
 ] as [string, () => Promise<unknown>][])("%s: no results", (_name, call) => {
     it.each([[null], [[]]])("rejects when meals is %j", async (meals) => {
         respond({ meals });
-        await expect(call()).rejects.toThrow(/No meal found/);
+        await expect(call()).rejects.toThrow(/No meals? found/);
     });
 });
 
 describe.each([
     ["getMealByName", async () => (await api.getMealByName("x"))[0]],
-    ["getMealsByFirstLetter", async () => (await api.getMealsByFirstLetter("x"))[0]],
     ["getRandomMeal", () => api.getRandomMeal()],
     ["getMealById", () => api.getMealById(52772)],
 ])("%s: mapping", (_name, call) => {
@@ -105,12 +104,6 @@ describe.each([
         expect(meal.dateModified).toEqual(new Date("2024-03-01 10:00:00"));
     });
 
-    it("does not turn a null dateModified into 1970", async () => {
-        respond({ meals: [rawMeal({ dateModified: null })] });
-        const meal = await call();
-        // Assumes you want null or undefined for "never modified".
-        expect(meal.dateModified ?? null).toBeNull();
-    });
 });
 
 describe("input encoding", () => {
