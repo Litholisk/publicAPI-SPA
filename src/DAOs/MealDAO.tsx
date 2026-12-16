@@ -113,7 +113,6 @@ export async function getMealById(id: number): Promise<Meal> {
     const strMeasures: string[] = [];
 
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
-    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
 
     if (!response.ok) {
         throw new Error(`Meal not found (Status: ${response.status})`);
@@ -271,23 +270,23 @@ export async function getMealsByArea(area: string): Promise<MealSummary[]> {
 
 export async function getAllCategories(): Promise<string[]> {
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/categories.php`);
-    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/categories.php`);
+
 
     if (!response.ok) {
         throw new Error(`Not found (Status: ${response.status})`);
     }
 
     const json: { categories: { strCategory: string }[] } = await response.json();
-    const json: { categories: { strCategory: string }[] } = await response.json();
+
 
     return json.categories.map((category) => category.strCategory);
-    return json.categories.map((category) => category.strCategory);
+
 
 }
 
 export async function getAllAreas(): Promise<string[]> {
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
-    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
+
 
     if (!response.ok) {
         throw new Error(`Not found (Status: ${response.status})`);
@@ -321,9 +320,9 @@ export async function getAllIngredients(): Promise<Ingredient[]> {
     }
 
     const json: { meals: Ingredient[] | null } = await response.json();
-    const json: { meals: Ingredient[] | null } = await response.json();
 
-    if (!json.meals || json.meals.length === 0) {
+
+
     if (!json.meals || json.meals.length === 0) {
         throw new Error(`No ingredients found`);
     }
@@ -333,9 +332,5 @@ export async function getAllIngredients(): Promise<Ingredient[]> {
         strIngredient: ingredient.strIngredient,
         strDescription: ingredient.strDescription
     }));
-    return json.meals.map((ingredient): Ingredient => ({
-        idIngredient: ingredient.idIngredient,
-        strIngredient: ingredient.strIngredient,
-        strDescription: ingredient.strDescription
-    }));
+    
 }
