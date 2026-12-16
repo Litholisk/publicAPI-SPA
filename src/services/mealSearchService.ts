@@ -1,6 +1,13 @@
-import type { Meal } from "../model/Meal";
+import type { Ingredient } from "../model/Ingredient";
 
-function mealSearchService(input: string): Meal[] {
+interface MealSearchProps {
+    query: string;
+    categories: string[];
+    areas: string[];
+    ingredients: Ingredient[];
+}
+
+async function mealSearchService({ query, categories, areas, ingredients }: MealSearchProps): Promise<MealSummary[]> {
 
 
 

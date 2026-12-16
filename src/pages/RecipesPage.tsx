@@ -3,7 +3,6 @@ import DropdownFilter from "../components/DropdownFilter";
 import SearchBar from "../components/SearchBar";
 import { getAllAreas, getAllCategories, getAllIngredients } from "../DAOs/MealDAO";
 import type { Meal } from "../model/Meal";
-import mealSearchService from "../services/mealSearchService";
 
 function RecipesPage () {
     const [searchResults, setSearchResults] = useState<Meal[]>([]);
@@ -26,7 +25,7 @@ function RecipesPage () {
                 if (cuisines.status == "fulfilled") 
                     setCuisines(cuisines.value);
                 if (ingredients.status == "fulfilled") 
-                    setIngredients(ingredients.value.map(i => i.strIngredient.replace(' ', '_').toLowerCase()));
+                    setIngredients(ingredients.value);
             })
             .catch(err => console.error("Failed to load filter: ", err));
 
@@ -37,14 +36,11 @@ function RecipesPage () {
         <>
             <h1>Discover new recipes</h1>
 
-            <SearchBar<Meal> 
-                searchService={mealSearchService} 
-                setResults={setSearchResults} 
-            />
+            <SearchBar<Meal> setResults={setSearchResults} />
             <DropdownFilter options={categories} setFilter={setCategoriesFilter} />
             <DropdownFilter options={cuisines} setFilter={setCuisineFilter} />
             <DropdownFilter options={ingredients} setFilter={setIngredientsFilter} />
-            {/* <SearchResultsGrid /> */}
+            {/* <SearchResultsGrid items={results} /> */}
         </>
     )
 }
