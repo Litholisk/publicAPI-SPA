@@ -18,5 +18,4 @@ export interface Meal {
     strCreativeCommonsConfirmed: string;
     dateModified: Date | null;
 
-  
 }

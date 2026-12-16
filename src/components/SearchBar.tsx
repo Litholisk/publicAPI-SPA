@@ -1,17 +1,24 @@
+import React, { useState } from 'react';
 import '../styles/SearchBar.css';
-interface SearchProps<T> {
-    searchService: (input: string) => T[];
-    setResults: (results: T[]) => void;
+interface SearchProps {
+    setQuery: (results: string) => void;
 }
 
-function SearchBar<T>({searchService, setResults}: SearchProps<T>) {
-    // take user input (string)
-    
+function SearchBar({ setQuery }: SearchProps) {
+    const [text, setText] = useState<string>("");
+
+    const handleSubmit = (e: React.SubmitEvent) => {
+        e.preventDefault();
+        setQuery(text);
+    };
+
     return (
         <div className="search-bar">
-            <form>
-                <input type="text" placeholder="Search for your recipe...">
-                </input>
+            <form onSubmit={handleSubmit}>
+                <input 
+                    type="text" placeholder="Search for your recipe..." 
+                    value={text} onChange={e => setText(e.target.value)}
+                />
                 <button className="search-button">
                     Search
                 </button>
