@@ -4,7 +4,7 @@ import type { Ingredient } from "../model/Ingredient";
 import type { Meal } from "../model/Meal";
 import type { MealAPIRaw } from "../model/MealAPIRaw";
 
-async function getMealByName(name: string): Promise<Meal> {
+export async function getMealByName(name: string): Promise<Meal> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 

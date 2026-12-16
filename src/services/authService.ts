@@ -7,13 +7,13 @@ const SESSION_KEY = "chef_cherie_session";
 // localStorage.getItem() -> Retrieves stored data from the browser
 // JSON.parse(users) -> Converts a JSON string into Javascript Data
 
-function getUsers() : StoredUser[]{
+export function getUsers() : StoredUser[]{
     const users = localStorage.getItem(USERS_KEY);
 
     return users ? JSON.parse(users) : [] ;
 }
 
-function saveUsers(users : StoredUser[]) : void{
+export function saveUsers(users : StoredUser[]) : void{
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
 }
 
@@ -43,6 +43,8 @@ export async function register(
 
     const existingUser = users.find(user => user.email === normalizedEmail);
 
+    let emptyFavs: number[] = [];
+
     if(existingUser){
         throw new Error ("An account with this email already exists.");
     }
@@ -51,7 +53,8 @@ export async function register(
         id: crypto.randomUUID(),
         fullName: fullName.trim(),
         email: normalizedEmail,
-        passwordHash: passwordHash
+        passwordHash: passwordHash,
+        favoriteMeals: emptyFavs
     };
 
     users.push(newUser);
