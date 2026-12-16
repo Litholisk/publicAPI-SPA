@@ -5,11 +5,11 @@ import { getMealsByName } from "../DAOs/MealDAO.tsx"
 
 
 export async function saveMealToFavs(name: string) {
-    const userArr = getUsers().filter(User => {
-        return User.id === getSession()?.id;
-    });
+    const users = getUsers();
+    const sessionId = getSession()?.id;
+    const user = users.find(u => u.id === sessionId);
 
-    if (userArr.length === 0) {
+    if (!user) {
         throw new Error("No users were found");
     }
 
@@ -18,7 +18,7 @@ export async function saveMealToFavs(name: string) {
     const myId = (await myMeal)[0].idMeal;
     if (!user.favoriteMeals.includes(myId)) {
         user.favoriteMeals.push(myId);
-        saveUsers(getUsers());
+        saveUsers(users);
     }
 
 }

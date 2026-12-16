@@ -1,5 +1,3 @@
-import type { Area } from "../model/Area";
-import type { Category } from "../model/Category";
 import type { Ingredient } from "../model/Ingredient";
 import type { Meal } from "../model/Meal";
 import type { MealAPIRaw } from "../model/MealAPIRaw";
@@ -9,7 +7,7 @@ export async function getMealsByName(name: string): Promise<Meal[]> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
-    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${name}`);
+    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(name)}`);
 
     if (!response.ok) {
         throw new Error(`Meal not found (Status: ${response.status})`);
@@ -59,7 +57,7 @@ export async function getMealsByName(name: string): Promise<Meal[]> {
 
 }
 
-async function getRandomMeal(): Promise<Meal> {
+export async function getRandomMeal(): Promise<Meal> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
@@ -102,7 +100,7 @@ async function getRandomMeal(): Promise<Meal> {
         strSource: data.strSource,
         strImageSource: data.strImageSource,
         strCreativeCommonsConfirmed: data.strCreativeCommonsConfirmed,
-        dateModified: new Date(data.dateModified)
+        dateModified: data.dateModified ? new Date(data.dateModified) : null
 
     };
 
@@ -112,7 +110,7 @@ export async function getMealById(id: number): Promise<Meal> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
-    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?i=${id}`);
+    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
 
     if (!response.ok) {
         throw new Error(`Meal not found (Status: ${response.status})`);
@@ -151,13 +149,13 @@ export async function getMealById(id: number): Promise<Meal> {
         strSource: data.strSource,
         strImageSource: data.strImageSource,
         strCreativeCommonsConfirmed: data.strCreativeCommonsConfirmed,
-        dateModified: new Date(data.dateModified)
+        dateModified: data.dateModified ? new Date(data.dateModified) : null
 
     };
 
 }
 
-async function getMealsByFirstLetter(letter: string): Promise<MealSummary[]> {
+export async function getMealsByFirstLetter(letter: string): Promise<MealSummary[]> {
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?f=${letter}`);
 
     if (!response.ok) {
@@ -269,95 +267,63 @@ export async function getMealsByArea(area: string): Promise<MealSummary[]> {
 }
 
 export async function getAllCategories(): Promise<string[]> {
-    const strCategories: string[] = [];
-
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/categories.php`);
 
     if (!response.ok) {
         throw new Error(`Not found (Status: ${response.status})`);
     }
 
-    const data : Category = await response.json();
+    const json: { categories: { strCategory: string }[] } = await response.json();
 
-    for (let i = 1; i <= 20; i++) {
-        const cat = data[`strCategory${i}` as keyof Category] as string | null;
-        if(cat != null) {
-            strCategories.push(cat);
-        }
-    }
 
-    return strCategories;
+    return json.categories.map((category) => category.strCategory);
+
 
 }
 
 export async function getAllAreas(): Promise<string[]> {
-    const strAreas: string[] = [];
-
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
 
     if (!response.ok) {
         throw new Error(`Not found (Status: ${response.status})`);
     }
 
-    const data: Area = await response.json();
+    const json: { meals: { strArea: string }[] } = await response.json();
 
-    for (let i = 1; i <= 20; i++) {
-        const cat = data[`strArea${i}` as keyof Area] as string | null;
-        if (cat != null) {
-            strAreas.push(cat);
-        }
-    }
-
-    return strAreas;
+    return json.meals.map((meal) => meal.strArea);
 
 }
 
 async function getAllCountries(): Promise<string[]> {
-    const strCountries: string[] = [];
-
-    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
+    const response = await fetch(`https://www.https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
 
     if (!response.ok) {
         throw new Error(`Not found (Status: ${response.status})`);
     }
 
-    const data: Area = await response.json();
+    const json: { meals: { strCountry: string | null }[] } = await response.json();
 
-    for (let i = 1; i <= 20; i++) {
-        const cat = data[`strCountry${i}` as keyof Area] as string | null;
-        if (cat != null) {
-            strCountries.push(cat);
-        }
-    }
-
-    return strCountries;
-
+    return json.meals
+        .map((meal) => meal.strCountry)
+        .filter((country): country is string => Boolean(country));
 }
 
 export async function getAllIngredients(): Promise<Ingredient[]> {
-    const strIngredients: string[] = [];
-
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/list.php?i=list`);
 
     if (!response.ok) {
         throw new Error(`Meal not found (Status: ${response.status})`);
     }
 
-    const json: { ingredients: Ingredient[] | null } = await response.json();
+    const json: { meals: Ingredient[] | null } = await response.json();
 
-    if (!json.ingredients || json.ingredients.length === 0) {
+    if (!json.meals || json.meals.length === 0) {
         throw new Error(`No ingredients found`);
     }
 
-    const data = json.ingredients;
-
-    return data.map((ingrs): Ingredient => {
-        
-
-        return {
-            idIngredient: ingrs.idIngredient,
-            strIngredient: ingrs.strIngredient,
-            strDescription: ingrs.strDescription
-        };
-    });
+    return json.meals.map((ingredient): Ingredient => ({
+        idIngredient: ingredient.idIngredient,
+        strIngredient: ingredient.strIngredient,
+        strDescription: ingredient.strDescription
+    }));
 }
