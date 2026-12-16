@@ -2,7 +2,7 @@
 
 import { describe, it, expect, beforeEach } from "vitest";
 
-import {getIngredients,addIngredients,updateQuantity,editIngredient,deleteIngredient} from "./inventoryService";
+import {getIngredients,addIngredients,updateQuantity,editIngredient,deleteIngredient,getAvailableIngredients, getAvailableIngredientNames} from "./inventoryService";
 
 const userId = "user-1";
 const anotherUserId = "user-2";
@@ -486,6 +486,134 @@ describe("deleteIngredient", () => {
         deleteIngredient(userId, ingredient.id);
 
         expect(getIngredients(userId)).toHaveLength(0);
+    });
+
+});
+describe("getAvailableIngredients", () => {
+
+    it("should return only ingredients that are in stock", () => {
+        addIngredients(userId, "Chicken", 2, "lb", "Meat");
+
+        const tomato = addIngredients(
+            userId, "Tomato", 1, "pcs", "Vegetables"
+        );
+
+        updateQuantity(userId, tomato.id, -1);
+
+        const result = getAvailableIngredients(userId);
+
+        expect(result).toHaveLength(1);
+        expect(result[0].name).toBe("Chicken");
+    });
+
+    it("should return an empty array for an empty inventory", () => {
+        expect(getAvailableIngredients(userId)).toEqual([]);
+    });
+
+    it("should return an empty array when all ingredients are out of stock", () => {
+        const ingredient = addIngredients(
+            userId, "Chicken", 1, "lb", "Meat"
+        );
+
+        updateQuantity(userId, ingredient.id, -1);
+
+        expect(getAvailableIngredients(userId)).toEqual([]);
+    });
+
+    it("should only return ingredients belonging to the current user", () => {
+        addIngredients(userId, "Chicken", 2, "lb", "Meat");
+
+        addIngredients(
+            anotherUserId, "Salmon", 3, "lb", "Seafood"
+        );
+
+        const result = getAvailableIngredients(userId);
+
+        expect(result).toHaveLength(1);
+        expect(result[0].name).toBe("Chicken");
+    });
+
+    it("should include ingredients with fractional quantities", () => {
+        addIngredients(userId, "Milk", 0.5, "L", "Dairy & Eggs");
+
+        const result = getAvailableIngredients(userId);
+
+        expect(result).toHaveLength(1);
+        expect(result[0].quantity).toBe(0.5);
+    });
+
+});
+
+describe("getAvailableIngredientNames", () => {
+
+    it("should return available ingredient names", () => {
+        addIngredients(userId, "Chicken", 2, "lb", "Meat");
+
+        addIngredients(
+            userId, "Tomato", 5, "pcs", "Vegetables"
+        );
+
+        expect(getAvailableIngredientNames(userId)).toEqual([
+            "chicken",
+            "tomato"
+        ]);
+    });
+
+    it("should normalize ingredient names to lowercase", () => {
+        addIngredients(userId, "CHICKEN", 2, "lb", "Meat");
+
+        expect(getAvailableIngredientNames(userId)).toEqual([
+            "chicken"
+        ]);
+    });
+
+    it("should remove whitespace from ingredient names", () => {
+        addIngredients(userId, "  Chicken  ", 2, "lb", "Meat");
+
+        expect(getAvailableIngredientNames(userId)).toEqual([
+            "chicken"
+        ]);
+    });
+
+    it("should remove duplicate names with different units", () => {
+        addIngredients(userId, "Chicken", 2, "lb", "Meat");
+        addIngredients(userId, "chicken", 500, "g", "Meat");
+
+        expect(getAvailableIngredientNames(userId)).toEqual([
+            "chicken"
+        ]);
+    });
+
+    it("should exclude out-of-stock ingredient names", () => {
+        const ingredient = addIngredients(
+            userId, "Chicken", 2, "lb", "Meat"
+        );
+
+        updateQuantity(userId, ingredient.id, -2);
+
+        addIngredients(
+            userId, "Tomato", 5, "pcs", "Vegetables"
+        );
+
+        expect(getAvailableIngredientNames(userId)).toEqual([
+            "tomato"
+        ]);
+    });
+
+    it("should not include another user's ingredient names", () => {
+        addIngredients(userId, "Chicken", 2, "lb", "Meat");
+
+        addIngredients(
+            anotherUserId, "Apple", 3, "pcs", "Fruits"
+        );
+
+        expect(getAvailableIngredientNames(userId)).toEqual([
+            "chicken"
+        ]);
+    });
+
+    it("should return an empty array when no ingredients are available", () => {
+        expect(getAvailableIngredientNames(userId)).toEqual([]);
     });
 
 });

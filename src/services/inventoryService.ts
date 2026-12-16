@@ -123,3 +123,16 @@ export function deleteIngredient (userId: string, ingredientId: string) : void {
 
     saveIngredients(updatedIngredients);
 }
+
+export function getAvailableIngredients(userId: string): Ingredient[]{
+    return getIngredients(userId).filter(ingredient => ingredient.quantity > 0);
+}
+
+//Function to remove duplicate names, normalizes capitalization, and returns ingredients names suitable for recipe lookup.
+export function getAvailableIngredientNames(userId: string): string[]{
+    const ingredients = getAvailableIngredients(userId);
+
+    return[...new Set(
+        ingredients.map(ingredient => ingredient.name.trim().toLowerCase())
+    )];
+}
