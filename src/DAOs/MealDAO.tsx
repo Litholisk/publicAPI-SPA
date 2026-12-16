@@ -5,7 +5,7 @@ import type { Meal } from "../model/Meal";
 import type { MealAPIRaw } from "../model/MealAPIRaw";
 import type { MealSummary } from "../model/MealSummary";
 
-export async function getMealByName(name: string): Promise<Meal[]> {
+export async function getMealsByName(name: string): Promise<Meal[]> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
@@ -55,7 +55,7 @@ export async function getMealByName(name: string): Promise<Meal[]> {
             dateModified: new Date(meal.dateModified)
 
         };
-    }); 
+    });
 
 }
 
