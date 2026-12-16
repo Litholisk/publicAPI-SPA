@@ -21,7 +21,7 @@ function App() {
         <Route path="/login" element={<GuestRoute><LoginPage/></GuestRoute>} />
         <Route path="/signup" element={<GuestRoute><SignupPage/></GuestRoute>}/>
         <Route path="/recommendations" element={<ProtectedRoute><h1>Recipe Recommendations</h1></ProtectedRoute>}/>
-        <Route path="/NotFoundPage" element={<NotFoundPage/>} />
+        <Route path="/*" element={<NotFoundPage/>} />
       </Routes>
       <Footer/>
     </>
