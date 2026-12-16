@@ -14,11 +14,11 @@ function MealCard ({name, image}: MealCardProps) {
             alert(error instanceof Error ? error.message : "Could not save meal");
         }
     };
-    
+    return (
     <div className="mealCardContainer">
         <div className="mealCardTop">
             <img src={image}/>
-            <button onClick={() => handleSave}>
+            <button onClick={handleSave}>
                 <CiHeart />
             </button>
         </div>
@@ -26,6 +26,7 @@ function MealCard ({name, image}: MealCardProps) {
             <h5 className="mealCardName">{name}</h5>
         </div>
     </div>
+    );
 }
 
 export default MealCard;
