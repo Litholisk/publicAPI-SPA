@@ -6,6 +6,8 @@ import LoginPage from './pages/LoginPage.tsx'
 import SignupPage from './pages/SignupPage.tsx'
 import ProtectedRoute from './components/ProtectedRoute.tsx'
 import GuestRoute from './components/GuestRoute.tsx';
+import KitchenPage from './pages/KitchenPage.tsx';
+
 
 
 function App() {
@@ -15,7 +17,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage/>}/>
         <Route path="/recipes" element={<h1>Recipes Page</h1>} />
-        <Route path="/kitchen" element={<ProtectedRoute><h1>My Kitchen</h1></ProtectedRoute>} />
+        <Route path="/kitchen" element={<ProtectedRoute><KitchenPage/></ProtectedRoute>} />
         <Route path="/favorites" element={<ProtectedRoute><h1>Favorites Page</h1></ProtectedRoute>} />
         <Route path="/login" element={<GuestRoute><LoginPage/></GuestRoute>} />
         <Route path="/signup" element={<GuestRoute><SignupPage/></GuestRoute>}/>
