@@ -5,7 +5,7 @@ import type { Meal } from "../model/Meal";
 import type { MealAPIRaw } from "../model/MealAPIRaw";
 import type { MealSummary } from "../model/MealSummary";
 
-export async function getMealByName(name: string): Promise<Meal> {
+export async function getMealsByName(name: string): Promise<Meal[]> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
@@ -21,36 +21,41 @@ export async function getMealByName(name: string): Promise<Meal> {
         throw new Error(`No meal found for "${name}"`);
     }
 
-    const data = json.meals[0];
-    
-    for (let i = 1; i <= 20; i++) {
-        const ingr = data[`strIngredient${i}` as keyof MealAPIRaw] as string | null;
-        if (ingr && ingr.trim()) {
-            const measure = data[`strMeasure${i}` as keyof MealAPIRaw] as string | null;
-            strIngredients.push(ingr.trim());
-            strMeasures.push(measure?.trim() ?? "");
+    const data = json.meals;
+
+    return data.map((meal): Meal => {
+        const strIngredients: string[] = [];
+        const strMeasures: string[] = [];
+
+        for (let i = 1; i <= 20; i++) {
+            const ingr = meal[`strIngredient${i}` as keyof MealAPIRaw] as string | null;
+            const measure = meal[`strMeasure${i}` as keyof MealAPIRaw] as string | null;
+            if (ingr && ingr.trim() !== "") {
+                strIngredients.push(ingr.trim());
+                strMeasures.push(measure?.trim() ?? "");
+            }
         }
-    }
 
-    return {
-        idMeal: data.idMeal,
-        strMeal: data.strMeal,
-        strMealAlternate: data.strMealAlternate,
-        strCategory: data.strCategory,
-        strArea: data.strArea,
-        strCountry: data.strCountry,
-        strInstructions: data.strInstructions,
-        strMealThumb: data.strMealThumb,
-        strTags: data.strTags,
-        strYoutube: data.strYoutube,
-        strIngredients,
-        strMeasures,
-        strSource: data.strSource,
-        strImageSource: data.strImageSource,
-        strCreativeCommonsConfirmed: data.strCreativeCommonsConfirmed,
-        dateModified: new Date(data.dateModified)
+        return {
+            idMeal: meal.idMeal,
+            strMeal: meal.strMeal,
+            strMealAlternate: meal.strMealAlternate,
+            strCategory: meal.strCategory,
+            strArea: meal.strArea,
+            strCountry: meal.strCountry,
+            strInstructions: meal.strInstructions,
+            strMealThumb: meal.strMealThumb,
+            strTags: meal.strTags,
+            strYoutube: meal.strYoutube,
+            strIngredients,
+            strMeasures,
+            strSource: meal.strSource,
+            strImageSource: meal.strImageSource,
+            strCreativeCommonsConfirmed: meal.strCreativeCommonsConfirmed,
+            dateModified: new Date(meal.dateModified)
 
-    };
+        };
+    });
 
 }
 
