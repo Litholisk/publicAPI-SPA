@@ -4,20 +4,38 @@ import { getMealsByName } from "../DAOs/MealDAO.tsx"
 
 
 export async function saveMealToFavs(name: string) {
-    const userArr = getUsers().filter(User => {
-        return User.id === getSession()?.id;
-    });
+    const users = getUsers();
+    const user = users.find((u) => u.id === getSession()?.id);
+    if(!user){
+        throw new Error("No users were found");
+    }
+    user.favoriteMeals ??= [];
 
-    if (userArr.length === 0) {
+    const myMeal = await getMealsByName(name);
+    if(!myMeal.length){
+        throw new Error("Meal not found");
+    }
+    const myId = myMeal[0].idMeal;
+    if (!user.favoriteMeals.includes(myId)) {
+        user.favoriteMeals.push(myId);
+        saveUsers(users);
+    }
+
+}
+export function removeMealFromFavs(id: number): void {
+    const users = getUsers();
+
+    const user = users.find(
+        (u) => u.id === getSession()?.id
+    );
+
+    if (!user) {
         throw new Error("No users were found");
     }
 
-    const user = userArr[0];
-    const myMeal = getMealsByName(name);
-    const myId = (await myMeal)[0].idMeal;
-    if (!user.favoriteMeals.includes(myId)) {
-        user.favoriteMeals.push(myId);
-        saveUsers(getUsers());
-    }
+    user.favoriteMeals = (user.favoriteMeals ?? []).filter(
+        (mealId) => mealId !== id
+    );
 
+    saveUsers(users);
 }

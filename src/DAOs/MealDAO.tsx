@@ -110,7 +110,7 @@ export async function getMealById(id: number): Promise<Meal> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
-    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?i=${id}`);
+    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
 
     if (!response.ok) {
         throw new Error(`Meal not found (Status: ${response.status})`);
