@@ -321,8 +321,6 @@ export async function getAllIngredients(): Promise<Ingredient[]> {
 
     const json: { meals: Ingredient[] | null } = await response.json();
 
-
-
     if (!json.meals || json.meals.length === 0) {
         throw new Error(`No ingredients found`);
     }
@@ -332,5 +330,4 @@ export async function getAllIngredients(): Promise<Ingredient[]> {
         strIngredient: ingredient.strIngredient,
         strDescription: ingredient.strDescription
     }));
-    
 }
