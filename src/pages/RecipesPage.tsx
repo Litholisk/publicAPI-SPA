@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DropdownFilter from "../components/DropdownFilter";
 import SearchBar from "../components/SearchBar";
+import SearchResultsGrid from "../components/SearchResultsGrid";
 import { useFilterOptions } from "../hooks/useFilterOptions";
 import { useMealSearch } from "../hooks/useMealSearch";
 import { type MealSearchCriteria } from "../model/MealSearchCriteria";
@@ -18,7 +19,7 @@ function RecipesPage () {
             <DropdownFilter label="Categories" options={options.categories} onChange={selected => setSearchCriteria(c => ({ ...c, categories: selected}))} />
             <DropdownFilter label="Cuisines" options={options.areas} onChange={selected => setSearchCriteria(c => ({ ...c, areas: selected}))} />
             <DropdownFilter label="Ingredients" options={options.ingredients} onChange={selected => setSearchCriteria(c => ({ ...c, ingredients: selected}))} />
-            {/* <SearchResultsGrid items={results} /> */}
+            <SearchResultsGrid results={results} loading={loading} error={error} />
         </>
     )
 }

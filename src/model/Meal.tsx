@@ -16,6 +16,6 @@ export interface Meal {
     strSource: string;
     strImageSource: string;
     strCreativeCommonsConfirmed: string;
-    dateModified: Date;
+    dateModified: Date | null;
 
 }
