@@ -1,27 +1,10 @@
 // @vitest-environment jsdom
 
-import {
-    describe,
-    it,
-    expect,
-    beforeEach,
-    afterEach,
-    vi
-} from "vitest";
-
-import {
-    render,
-    screen,
-    fireEvent,
-    cleanup,
-    within
-} from "@testing-library/react";
-
+import {describe,it,expect,beforeEach,afterEach,vi} from "vitest";
+import {render,screen,fireEvent,cleanup,within} from "@testing-library/react";
 import KitchenPage from "./KitchenPage";
-import {
-    addIngredients,
-    getIngredients
-} from "../services/inventoryService";
+import {addIngredients,getIngredients} from "../services/inventoryService";
+import {MemoryRouter} from "react-router-dom";
 
 // Mock the authenticated user
 
@@ -109,15 +92,18 @@ function expectSummaryValue(
         })
     ).toBeTruthy();
 }
+function renderKitchenPage() {
+    return render(
+        <MemoryRouter>
+            <KitchenPage />
+        </MemoryRouter>
+    );
+}
 
 describe("KitchenPage", () => {
 
-    // ==========================================
-    // PAGE RENDERING
-    // ==========================================
-
     it("should render the My Kitchen page", () => {
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         expect(
             screen.getByRole("heading", { name: "My Kitchen" })
@@ -133,7 +119,7 @@ describe("KitchenPage", () => {
     });
 
     it("should display an empty inventory message", () => {
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         expect(
             screen.getByText(
@@ -145,7 +131,7 @@ describe("KitchenPage", () => {
     it("should display existing ingredients", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         expect(
             screen.getByRole("heading", { name: "Chicken" })
@@ -161,7 +147,7 @@ describe("KitchenPage", () => {
     });
 
     it("should add an ingredient and refresh the inventory", () => {
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(screen.getByLabelText(/ingredient name/i), {
             target: { value: "Chicken" }
@@ -197,7 +183,7 @@ describe("KitchenPage", () => {
     it("should increase ingredient quantity", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.click(
             screen.getByRole("button", {
@@ -219,7 +205,7 @@ describe("KitchenPage", () => {
     it("should decrease ingredient quantity", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+       renderKitchenPage();
 
         fireEvent.click(
             screen.getByRole("button", {
@@ -235,7 +221,7 @@ describe("KitchenPage", () => {
     it("should display out-of-stock when quantity reaches zero", () => {
         addIngredients(userId, "Chicken", 1, "lb", "Meat");
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.click(
             screen.getByRole("button", {
@@ -254,7 +240,7 @@ describe("KitchenPage", () => {
     it("should open the edit ingredient form", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.click(
             getIngredientCard("Chicken").getByRole("button", {
@@ -275,7 +261,7 @@ describe("KitchenPage", () => {
     it("should save edited ingredients and refresh the inventory", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.click(
             getIngredientCard("Chicken").getByRole("button", {
@@ -318,7 +304,7 @@ describe("KitchenPage", () => {
     it("should cancel editing without changing the ingredient", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.click(
             getIngredientCard("Chicken").getByRole("button", {
@@ -352,7 +338,7 @@ describe("KitchenPage", () => {
 
         vi.spyOn(window, "confirm").mockReturnValue(true);
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.click(
             getIngredientCard("Chicken").getByRole("button", {
@@ -373,7 +359,7 @@ describe("KitchenPage", () => {
 
         vi.spyOn(window, "confirm").mockReturnValue(false);
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.click(
             getIngredientCard("Chicken").getByRole("button", {
@@ -391,7 +377,7 @@ describe("KitchenPage", () => {
     it("should search ingredients by name", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(
             screen.getByRole("searchbox", {
@@ -418,7 +404,7 @@ describe("KitchenPage", () => {
     it("should perform case-insensitive searches", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(
             screen.getByRole("searchbox", {
@@ -437,7 +423,7 @@ describe("KitchenPage", () => {
     it("should display a message when no ingredients match", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(
             screen.getByRole("searchbox", {
@@ -456,7 +442,7 @@ describe("KitchenPage", () => {
     it("should filter ingredients by category", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(
             screen.getByLabelText("Filter by category"),
@@ -481,7 +467,7 @@ describe("KitchenPage", () => {
     it("should combine search and category filters", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(
             screen.getByRole("searchbox", {
@@ -507,7 +493,7 @@ describe("KitchenPage", () => {
     it("should clear search and category filters", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(
             screen.getByRole("searchbox", {
@@ -554,7 +540,7 @@ describe("KitchenPage", () => {
     it("should display the correct filtered result count", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(
             screen.getByLabelText("Filter by category"),
@@ -569,7 +555,7 @@ describe("KitchenPage", () => {
     });
 
     it("should display zero values for an empty inventory", () => {
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         expectSummaryValue("Total Ingredients", 0);
         expectSummaryValue("In Stock", 0);
@@ -580,7 +566,7 @@ describe("KitchenPage", () => {
     it("should display the correct summary values", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         expectSummaryValue("Total Ingredients", 3);
         expectSummaryValue("In Stock", 3);
@@ -593,7 +579,7 @@ describe("KitchenPage", () => {
         addIngredients(userId, "Beef", 3, "lb", "Meat");
         addIngredients(userId, "Apple", 4, "pcs", "Fruits");
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         expectSummaryValue("Total Ingredients", 3);
         expectSummaryValue("Categories", 2);
@@ -602,7 +588,7 @@ describe("KitchenPage", () => {
     it("should keep dashboard totals unchanged when filtering", () => {
         seedInventory();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         fireEvent.change(
             screen.getByLabelText("Filter by category"),
@@ -631,7 +617,7 @@ describe("KitchenPage", () => {
             "Seafood"
         );
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         expect(
             screen.getByRole("heading", { name: "Chicken" })
@@ -648,17 +634,27 @@ describe("KitchenPage", () => {
     it("should retain inventory after the page is remounted", () => {
         seedInventory();
 
-        const { unmount } = render(<KitchenPage />);
+        const { unmount } = renderKitchenPage();
 
         unmount();
 
-        render(<KitchenPage />);
+        renderKitchenPage();
 
         expect(
             screen.getByRole("heading", { name: "Chicken" })
         ).toBeTruthy();
 
         expectSummaryValue("Total Ingredients", 3);
+    });
+    
+    it("should provide a link to recipe recommendations", () => {
+    renderKitchenPage();
+
+    const link = screen.getByRole("link", {
+        name: "Find Recipes"
+    });
+
+    expect(link.getAttribute("href")).toBe("/recommendations");
     });
 
 });

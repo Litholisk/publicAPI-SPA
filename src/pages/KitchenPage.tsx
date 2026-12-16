@@ -5,6 +5,7 @@ import { getIngredients, updateQuantity, deleteIngredient } from "../services/in
 import AddIngredientForm from "../components/AddIngredientForm";
 import IngredientCard from "../components/IngredientCard";
 import "../styles/KitchenPage.css";
+import {Link} from "react-router-dom";
 
 const categories: IngredientCategory[] = [
     "Vegetables",
@@ -98,8 +99,11 @@ function KitchenPage() {
     return (
         <main className="kitchen-page">
             <div className="kitchen-header">
-                <h1>My Kitchen</h1>
-                <p>Manage your ingredients. Cook smarter.</p>
+                <div>
+                    <h1>My Kitchen</h1>
+                    <p>Manage your ingredients. Cook smarter.</p>
+                </div>
+                <Link to="/recommendations" className="find-recipes-button">Find Recipes</Link>
             </div>
             {user && (
                 <AddIngredientForm key={editingIngredient?.id ?? "add"} userId={user.id} 
