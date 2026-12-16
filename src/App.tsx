@@ -22,7 +22,7 @@ function App() {
         <Route path="/recipes" element={<RecipesPage />} />
         <Route path="/kitchen" element={<ProtectedRoute><KitchenPage/></ProtectedRoute>} />
         <Route path="/recipes" element={<RecipesPage/>} />
-        <Route path="/favorites" element={<FavoritesPage/>} />
+        <Route path="/favorites" element={<ProtectedRoute><FavoritesPage/></ProtectedRoute>} />
         <Route path="/login" element={<GuestRoute><LoginPage/></GuestRoute>} />
         <Route path="/signup" element={<GuestRoute><SignupPage/></GuestRoute>}/>
         <Route path="/recommendations" element={<ProtectedRoute><h1>Recipe Recommendations</h1></ProtectedRoute>}/>
