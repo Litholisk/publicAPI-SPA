@@ -56,3 +56,19 @@ for automated unit and component testing.
 
 The authentication tests cover registration, login, password
 hashing, session management, form validation and route guards.
+
+## My Kitchen - Inventory Management
+My kitchen provides a centralized inventory management system that allows authenticated users to manage their available cooking ingredients. 
+
+### Features
+- Add ingredients with name, quantity, unit, and category.
+- Edit and delete existing ingredients.
+- Increase or decrease ingredient quantities.
+- Automatically combine duplicate ingredients with matching units.
+- Display out-of-stock indicators.
+- Search ingredients by name.
+- Filter ingredients by category.
+- Display inventory statistics through a summary dashboard.
+- Maintain separate inventories for individual users.
+- Persist inventory data using browser localStorage.
+- Support responsive layouts for desktop and mobile devices.

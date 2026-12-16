@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
 import RecipesPage from './pages/RecipesPage.tsx'
 import SignupPage from './pages/SignupPage.tsx'
+import KitchenPage from './pages/KitchenPage.tsx';
 import FavoritesPage from './pages/FavoritesPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx';
 
@@ -16,8 +17,9 @@ function App() {
       <Navbar/>
       <Routes>
         <Route path="/" element={<HomePage/>}/>
+        <Route path="/recipes" element={<h1>Recipes Page</h1>} />
+        <Route path="/kitchen" element={<ProtectedRoute><KitchenPage/></ProtectedRoute>} />
         <Route path="/recipes" element={<RecipesPage/>} />
-        <Route path="/kitchen" element={<ProtectedRoute><h1>My Kitchen Page</h1></ProtectedRoute>} />
         <Route path="/favorites" element={<FavoritesPage/>} />
         <Route path="/login" element={<GuestRoute><LoginPage/></GuestRoute>} />
         <Route path="/signup" element={<GuestRoute><SignupPage/></GuestRoute>}/>
