@@ -70,6 +70,8 @@ function KitchenPage() {
     function handleEdit(ingredient: Ingredient){
         setError("");
         setEditingIngredient(ingredient);
+
+        document.getElementById("ingredient-form")?.scrollIntoView({behavior: "smooth", block: "start"});
     }
     function handleCancelEdit(){
         setEditingIngredient(null);
@@ -147,7 +149,7 @@ function KitchenPage() {
                 <p className="inventory-result-count">Showing {filteredIngredients.length} of {ingredients.length} ingredients</p>
 
                 {filteredIngredients.length === 0 ? (
-                <p className="empty-inventory">{ingredients.length === 0 ? "Your kitchen is empty. Add an ingredient to get started." : "No ingredients match your seach."}</p>
+                <p className="empty-inventory">{ingredients.length === 0 ? "Your kitchen is empty. Add an ingredient to get started." : "No ingredients match your search."}</p>
                 ) : (
                 <div className="ingredient-list">
                     {filteredIngredients.map(ingredient => (<IngredientCard key={ingredient.id} ingredient={ingredient} 

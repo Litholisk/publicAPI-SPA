@@ -67,7 +67,7 @@ function AddIngredientForm({userId, onIngredientAdded, editingIngredient, onCanc
         }
     }
         return (
-        <form className="add-ingredient-form"onSubmit={handleSubmit}><h2>{editingIngredient ? "Edit Ingredient" : "Add Ingredient"}</h2>
+        <form id="ingredient-form"className="add-ingredient-form"onSubmit={handleSubmit}><h2>{editingIngredient ? "Edit Ingredient" : "Add Ingredient"}</h2>
 
             <div className="ingredient-form-group">
                 <label htmlFor="ingredient-name"> Ingredient Name</label>
