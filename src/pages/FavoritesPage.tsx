@@ -4,7 +4,7 @@ import type { User, StoredUser } from "../model/User";
 import { getSession, getUsers, saveUsers } from "../services/authService.ts"
 import type { Meal } from "../model/Meal.tsx"
 import { getMealById } from "../DAOs/MealDAO.tsx"
-
+import { useEffect, useState } from "react";
 interface MealGridProps {
     meals: MealCardProps[];
     count?: number;
@@ -21,21 +21,41 @@ function MealGrid({meals, count = meals.length}: MealGridProps) {
 }
 
 function FavoritesPage() {
-    let meals = [];
-    const userArr = getUsers().filter(User => {
-        return User.id === getSession()?.id;
-    });
+    const [meals, setMeals] = useState<MealCardProps[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    if (userArr.length === 0) {
-        throw new Error("No users were found");
-    }
-    const user = userArr[0];
-    const favsLength = user.favoriteMeals.length;
-    for(let i = 0; i < favsLength; i++) {
-        const myMeal = getMealById(user.favoriteMeals[i]);
+    useEffect(() => {
+        async function loadFavorites() {
+            try {
+                const sessionId = getSession()?.id;
+                const user = getUsers().find((u) => u.id === sessionId);
+                if (!user) {
+                    throw new Error("User not found");
+                }
 
-    }
+                const favorites = await Promise.all(
+                    user.favoriteMeals.map((id) => getMealById(id))
+                );
 
+                setMeals(favorites.map((meal) => ({
+                    name: meal.strMeal,
+                    image: meal.strMealThumb,
+                })));
+            } catch (err) {
+                setError(err instanceof Error ? err.message : "Could not load favorites");
+            } finally {
+                setLoading(false);
+            }
+        }
 
-    <MealGrid meals={meals} count={favsLength} />
+        loadFavorites();
+    }, []);
+
+    if (loading) return <p>Loading...</p>;
+    if (error) return <p>{error}</p>;
+    if (meals.length === 0) return <p>No favorites yet.</p>;
+
+    return <MealGrid meals={meals} />;
 }
+export default FavoritesPage;

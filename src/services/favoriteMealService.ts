@@ -15,7 +15,7 @@ export async function saveMealToFavs(name: string) {
 
     const user = userArr[0];
     const myMeal = getMealByName(name);
-    const myId = (await myMeal).idMeal;
+    const myId = (await myMeal)[0].idMeal;
     if (!user.favoriteMeals.includes(myId)) {
         user.favoriteMeals.push(myId);
         saveUsers(getUsers());
