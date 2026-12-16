@@ -5,7 +5,7 @@ import type { Meal } from "../model/Meal";
 import type { MealAPIRaw } from "../model/MealAPIRaw";
 import type { MealSummary } from "../model/MealSummary";
 
-export async function getMealByName(name: string): Promise<Meal[]> {
+export async function getMealsByName(name: string): Promise<Meal[]> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
@@ -55,7 +55,7 @@ export async function getMealByName(name: string): Promise<Meal[]> {
             dateModified: new Date(meal.dateModified)
 
         };
-    }); 
+    });
 
 }
 
@@ -185,7 +185,7 @@ async function getMealsByFirstLetter(letter: string): Promise<MealSummary[]> {
 
 }
 
-async function getMealsByIngredient(ingredient: string): Promise<MealSummary[]> {
+export async function getMealsByIngredient(ingredient: string): Promise<MealSummary[]> {
     const response = await fetch(`themealdb.com/api/json/v1/1/filter.php?i=${ingredient}`);
 
     if (!response.ok) {
@@ -213,7 +213,7 @@ async function getMealsByIngredient(ingredient: string): Promise<MealSummary[]> 
 
 }
 
-async function getMealsByCategory(category: string): Promise<MealSummary[]> {
+export async function getMealsByCategory(category: string): Promise<MealSummary[]> {
     const response = await fetch(`themealdb.com/api/json/v1/1/filter.php?c=${category}`);
 
     if (!response.ok) {
@@ -240,7 +240,7 @@ async function getMealsByCategory(category: string): Promise<MealSummary[]> {
     });
 }
 
-async function getMealsByArea(area: string): Promise<MealSummary[]> {
+export async function getMealsByArea(area: string): Promise<MealSummary[]> {
     const response = await fetch(`themealdb.com/api/json/v1/1/filter.php?a=${area}`);
 
     if (!response.ok) {
