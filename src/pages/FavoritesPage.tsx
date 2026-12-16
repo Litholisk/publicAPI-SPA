@@ -1,8 +1,6 @@
 import MealCard, { type MealCardProps } from '../components/MealCard.tsx';
 import "../styles/FavoritesPage.css"
-import type { User, StoredUser } from "../model/User";
-import { getSession, getUsers, saveUsers } from "../services/authService.ts"
-import type { Meal } from "../model/Meal.tsx"
+import { getSession, getUsers} from "../services/authService.ts"
 import { getMealById } from "../DAOs/MealDAO.tsx"
 import { useEffect, useState } from "react";
 interface MealGridProps {

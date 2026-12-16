@@ -6,8 +6,6 @@ import type { MealAPIRaw } from "../model/MealAPIRaw";
 import type { MealSummary } from "../model/MealSummary";
 
 export async function getMealsByName(name: string): Promise<Meal[]> {
-    const strIngredients: string[] = [];
-    const strMeasures: string[] = [];
 
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${name}`);
 
@@ -59,7 +57,7 @@ export async function getMealsByName(name: string): Promise<Meal[]> {
 
 }
 
-async function getRandomMeal(): Promise<Meal> {
+export async function getRandomMeal(): Promise<Meal> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
@@ -157,7 +155,7 @@ export async function getMealById(id: number): Promise<Meal> {
 
 }
 
-async function getMealsByFirstLetter(letter: string): Promise<MealSummary[]> {
+export async function getMealsByFirstLetter(letter: string): Promise<MealSummary[]> {
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?f=${letter}`);
 
     if (!response.ok) {
@@ -312,7 +310,7 @@ export async function getAllAreas(): Promise<string[]> {
 
 }
 
-async function getAllCountries(): Promise<string[]> {
+export async function getAllCountries(): Promise<string[]> {
     const strCountries: string[] = [];
 
     const response = await fetch(`themealdb.com/api/json/v1/1/list.php?a=list`);
@@ -335,7 +333,6 @@ async function getAllCountries(): Promise<string[]> {
 }
 
 export async function getAllIngredients(): Promise<Ingredient[]> {
-    const strIngredients: string[] = [];
 
     const response = await fetch(`themealdb.com/api/json/v1/1/list.php?i=list`);
 

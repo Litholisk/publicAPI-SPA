@@ -77,7 +77,6 @@ function expectSummaryValue(
 ) {
     const summaryHeading = screen.getByRole("heading", {
         name: heading,
-        exact: true
     });
 
     const summaryCard = summaryHeading.parentElement;
@@ -168,7 +167,6 @@ describe("KitchenPage", () => {
         fireEvent.click(
             screen.getByRole("button", {
                 name: "Add Ingredient",
-                exact: true
             })
         );
 
@@ -288,7 +286,6 @@ describe("KitchenPage", () => {
         expect(
             screen.queryByRole("heading", {
                 name: "Chicken",
-                exact: true
             })
         ).toBeNull();
 
