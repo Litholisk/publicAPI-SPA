@@ -1,11 +1,11 @@
+import type { Area } from "../model/Area";
+import type { Category } from "../model/Category";
+import type { Ingredient } from "../model/Ingredient";
 import type { Meal } from "../model/Meal";
 import type { MealAPIRaw } from "../model/MealAPIRaw";
-import type { Category } from "../model/Category";
-import type { Area } from "../model/Area";
-import type { Ingredient } from "../model/Ingredient";
 import type { MealSummary } from "../model/MealSummary";
 
-async function getMealByName(name: string): Promise<Meal> {
+export async function getMealByName(name: string): Promise<Meal[]> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
@@ -21,36 +21,41 @@ async function getMealByName(name: string): Promise<Meal> {
         throw new Error(`No meal found for "${name}"`);
     }
 
-    const data = json.meals[0];
-    
-    for (let i = 1; i <= 20; i++) {
-        const ingr = data[`strIngredient${i}` as keyof MealAPIRaw] as string | null;
-        if (ingr && ingr.trim()) {
-            const measure = data[`strMeasure${i}` as keyof MealAPIRaw] as string | null;
-            strIngredients.push(ingr.trim());
-            strMeasures.push(measure?.trim() ?? "");
+    const data = json.meals;
+
+    return data.map((meal): Meal => {
+        const strIngredients: string[] = [];
+        const strMeasures: string[] = [];
+
+        for (let i = 1; i <= 20; i++) {
+            const ingr = meal[`strIngredient${i}` as keyof MealAPIRaw] as string | null;
+            const measure = meal[`strMeasure${i}` as keyof MealAPIRaw] as string | null;
+            if (ingr && ingr.trim() !== "") {
+                strIngredients.push(ingr.trim());
+                strMeasures.push(measure?.trim() ?? "");
+            }
         }
-    }
 
-    return {
-        idMeal: data.idMeal,
-        strMeal: data.strMeal,
-        strMealAlternate: data.strMealAlternate,
-        strCategory: data.strCategory,
-        strArea: data.strArea,
-        strCountry: data.strCountry,
-        strInstructions: data.strInstructions,
-        strMealThumb: data.strMealThumb,
-        strTags: data.strTags,
-        strYoutube: data.strYoutube,
-        strIngredients,
-        strMeasures,
-        strSource: data.strSource,
-        strImageSource: data.strImageSource,
-        strCreativeCommonsConfirmed: data.strCreativeCommonsConfirmed,
-        dateModified: new Date(data.dateModified)
+        return {
+            idMeal: meal.idMeal,
+            strMeal: meal.strMeal,
+            strMealAlternate: meal.strMealAlternate,
+            strCategory: meal.strCategory,
+            strArea: meal.strArea,
+            strCountry: meal.strCountry,
+            strInstructions: meal.strInstructions,
+            strMealThumb: meal.strMealThumb,
+            strTags: meal.strTags,
+            strYoutube: meal.strYoutube,
+            strIngredients,
+            strMeasures,
+            strSource: meal.strSource,
+            strImageSource: meal.strImageSource,
+            strCreativeCommonsConfirmed: meal.strCreativeCommonsConfirmed,
+            dateModified: new Date(meal.dateModified)
 
-    };
+        };
+    }); 
 
 }
 
@@ -58,7 +63,7 @@ async function getRandomMeal(): Promise<Meal> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
-    const response = await fetch(`https//www.themealdb.com/api/json/v1/1/random.php`);
+    const response = await fetch(`https//:www.themealdb.com/api/json/v1/1/random.php`);
 
     if (!response.ok) {
         throw new Error(`Meal not found (Status: ${response.status})`);
@@ -103,7 +108,7 @@ async function getRandomMeal(): Promise<Meal> {
 
 }
 
-async function getMealById(id: number): Promise<Meal> {
+export async function getMealById(id: number): Promise<Meal> {
     const strIngredients: string[] = [];
     const strMeasures: string[] = [];
 
@@ -263,7 +268,7 @@ async function getMealsByArea(area: string): Promise<MealSummary[]> {
 
 }
 
-async function getAllCategories(): Promise<string[]> {
+export async function getAllCategories(): Promise<string[]> {
     const strCategories: string[] = [];
 
     const response = await fetch(`themealdb.com/api/json/v1/1/categories.php`);
@@ -285,7 +290,7 @@ async function getAllCategories(): Promise<string[]> {
 
 }
 
-async function getAllAreas(): Promise<string[]> {
+export async function getAllAreas(): Promise<string[]> {
     const strAreas: string[] = [];
 
     const response = await fetch(`themealdb.com/api/json/v1/1/list.php?a=list`);
@@ -329,7 +334,7 @@ async function getAllCountries(): Promise<string[]> {
 
 }
 
-async function getAllIngredients(): Promise<Ingredient[]> {
+export async function getAllIngredients(): Promise<Ingredient[]> {
     const strIngredients: string[] = [];
 
     const response = await fetch(`themealdb.com/api/json/v1/1/list.php?i=list`);
