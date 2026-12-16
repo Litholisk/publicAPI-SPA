@@ -3,14 +3,13 @@ import Footer from './components/Footer.tsx'
 import GuestRoute from './components/GuestRoute.tsx'
 import Navbar from './components/Navbar.tsx'
 import ProtectedRoute from './components/ProtectedRoute.tsx'
+import FavoritesPage from './pages/FavoritesPage.tsx'
 import HomePage from './pages/HomePage.tsx'
+import KitchenPage from './pages/KitchenPage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
 import RecipesPage from './pages/RecipesPage.tsx'
 import SignupPage from './pages/SignupPage.tsx'
-import KitchenPage from './pages/KitchenPage.tsx';
-import FavoritesPage from './pages/FavoritesPage.tsx'
-import NotFoundPage from './pages/NotFoundPage.tsx';
 
 function App() {
   return(
@@ -18,7 +17,7 @@ function App() {
       <Navbar/>
       <Routes>
         <Route path="/" element={<HomePage/>}/>
-        <Route path="/recipes" element={<h1>Recipes Page</h1>} />
+        <Route path="/recipes" element={<RecipesPage />} />
         <Route path="/kitchen" element={<ProtectedRoute><KitchenPage/></ProtectedRoute>} />
         <Route path="/recipes" element={<RecipesPage/>} />
         <Route path="/favorites" element={<FavoritesPage/>} />
