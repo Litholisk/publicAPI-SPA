@@ -13,7 +13,9 @@ export async function saveMealToFavs(name: string) {
         throw new Error("No users were found");
     }
 
-    const myId = (await getMealsByName(name))[0].idMeal;
+    const user = userArr[0];
+    const myMeal = getMealsByName(name);
+    const myId = (await myMeal)[0].idMeal;
     if (!user.favoriteMeals.includes(myId)) {
         user.favoriteMeals.push(myId);
         saveUsers(users);
