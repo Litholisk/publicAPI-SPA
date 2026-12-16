@@ -1,7 +1,7 @@
 import type { User, StoredUser } from "../model/User";
 import { getSession, getUsers, saveUsers } from "./authService.ts"
 import type { MealCardProps } from "../components/MealCard.tsx"
-import { getMealByName } from "../DAOs/MealDAO.tsx"
+import { getMealsByName } from "../DAOs/MealDAO.tsx"
 
 
 export async function saveMealToFavs(name: string) {
@@ -13,7 +13,7 @@ export async function saveMealToFavs(name: string) {
         throw new Error("No users were found");
     }
 
-    const myId = (await getMealByName(name))[0].idMeal;
+    const myId = (await getMealsByName(name))[0].idMeal;
     if (!user.favoriteMeals.includes(myId)) {
         user.favoriteMeals.push(myId);
         saveUsers(users);

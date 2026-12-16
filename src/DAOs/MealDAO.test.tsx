@@ -44,7 +44,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 // name, call, expected URL, valid response body
 const endpoints: [string, () => Promise<unknown>, string, unknown][] = [
-    ["getMealByName", () => api.getMealByName("pie"), `${BASE}/search.php?s=pie`, { meals: [rawMeal()] }],
+    ["getMealByName", () => api.getMealsByName("pie"), `${BASE}/search.php?s=pie`, { meals: [rawMeal()] }],
     ["getRandomMeal", () => api.getRandomMeal(), `${BASE}/random.php`, { meals: [rawMeal()] }],
     ["getMealById", () => api.getMealById(52772), `${BASE}/lookup.php?i=52772`, { meals: [rawMeal()] }],
     ["getMealsByFirstLetter", () => api.getMealsByFirstLetter("a"), `${BASE}/search.php?f=a`, { meals: [rawMeal()] }],
@@ -76,7 +76,7 @@ describe.each(endpoints)("%s: request", (_name, call, url, body) => {
 });
 
 describe.each([
-    ["getMealByName", () => api.getMealByName("x")],
+    ["getMealByName", () => api.getMealsByName("x")],
     ["getRandomMeal", () => api.getRandomMeal()],
     ["getMealById", () => api.getMealById(1)],
     ["getMealsByFirstLetter", () => api.getMealsByFirstLetter("x")],
@@ -91,7 +91,7 @@ describe.each([
 });
 
 describe.each([
-    ["getMealByName", async () => (await api.getMealByName("x"))[0]],
+    ["getMealByName", async () => (await api.getMealsByName("x"))[0]],
     ["getRandomMeal", () => api.getRandomMeal()],
     ["getMealById", () => api.getMealById(52772)],
 ])("%s: mapping", (_name, call) => {
@@ -109,7 +109,7 @@ describe.each([
 describe("input encoding", () => {
     it("encodes special characters in the search term", async () => {
         respond({ meals: [rawMeal()] });
-        await api.getMealByName("mac & cheese");
+        await api.getMealsByName("mac & cheese");
         expect(new URL(requestedUrl()).searchParams.get("s")).toBe("mac & cheese");
     });
 });

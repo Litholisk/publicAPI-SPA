@@ -1,13 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { saveMealToFavs } from "./favoriteMealService.ts";
 import { getUsers, saveUsers, saveSession } from "./authService.ts";
-import { getMealByName } from "../DAOs/MealDAO.tsx";
+import { getMealsByName } from "../DAOs/MealDAO.tsx";
 import type { StoredUser } from "../model/User";
 
 // Only the DAO (network) is mocked. authService is real, so persistence is really tested.
 vi.mock("../DAOs/MealDAO.tsx", () => ({ getMealByName: vi.fn() }));
 
-const mockGetMealByName = vi.mocked(getMealByName);
+const mockGetMealByName = vi.mocked(getMealsByName);
 
 // In-memory stand-in for localStorage / sessionStorage
 function createStorage() {
@@ -31,7 +31,7 @@ function makeUser(overrides: Partial<StoredUser> = {}): StoredUser {
 }
 
 function mealResults(...ids: number[]) {
-    return ids.map(idMeal => ({ idMeal })) as unknown as Awaited<ReturnType<typeof getMealByName>>;
+    return ids.map(idMeal => ({ idMeal })) as unknown as Awaited<ReturnType<typeof getMealsByName>>;
 }
 
 function logIn(user: StoredUser) {
