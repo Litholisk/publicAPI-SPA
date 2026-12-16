@@ -1,22 +1,10 @@
-import { useState } from 'react'
-import DynamicSelect from 'react-dynamic-select'
+import { useId, useState } from 'react'
+import Select, { type MultiValue } from 'react-select'
 
-// Your wrapper (as in your snippet)
 interface Option {
     value: string
     label: string
 }
-
-interface MySelectProps {
-    options: Option[]
-    selectedValue: Option | string[] | null
-    onChange: (value: any) => void
-}
-
-const MySelect = ({ options, selectedValue, onChange }: MySelectProps) => (
-    <DynamicSelect options={options} value={selectedValue} onChange={onChange} multiple/>
-)
-
 
 interface DropdownFilterProps {
     label: string;
@@ -25,22 +13,28 @@ interface DropdownFilterProps {
 }
 
 function DropdownFilter({ label, options, onChange }: DropdownFilterProps) {
-    const [selected, setSelected] = useState<string[]>([]);
+    const inputId = useId();
+    const [selected, setSelected] = useState<MultiValue<Option>>([]);
 
     const selectOptions: Option[] = options.map(o => ({ value: o, label: o }));
 
-    const handleChange = (vals: unknown) => {
-        const values: string[] = Array.isArray(vals)
-            ? vals.map(v => (typeof v === "object" && v !== null ? v.value : v))
-            : [];
-        setSelected(values);
-        onChange(values);   // report the selection
+    const handleChange = (vals: MultiValue<Option>) => {
+        setSelected(vals);
+        onChange(vals.map(v => v.value));   // report the selection
     };
 
     return (
         <div>
-            <label className="drop">{label}</label>
-            <MySelect options={selectOptions} selectedValue={selected} onChange={handleChange} />
+            <label className="drop" htmlFor={inputId}>{label}</label>
+            <Select<Option, true>
+                inputId={inputId}
+                isMulti
+                options={selectOptions}
+                value={selected}
+                onChange={handleChange}
+                closeMenuOnSelect={false}
+                placeholder={`Select ${label.toLowerCase()}...`}
+            />
         </div>
     );
 }
