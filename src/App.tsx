@@ -5,6 +5,7 @@ import Navbar from './components/Navbar.tsx'
 import ProtectedRoute from './components/ProtectedRoute.tsx'
 import HomePage from './pages/HomePage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
+import NotFoundPage from './pages/NotFoundPage.tsx'
 import RecipesPage from './pages/RecipesPage.tsx'
 import SignupPage from './pages/SignupPage.tsx'
 
@@ -21,6 +22,7 @@ function App() {
         <Route path="/login" element={<GuestRoute><LoginPage/></GuestRoute>} />
         <Route path="/signup" element={<GuestRoute><SignupPage/></GuestRoute>}/>
         <Route path="/recommendations" element={<ProtectedRoute><h1>Recipe Recommendations</h1></ProtectedRoute>}/>
+        <Route path="/*" element={<NotFoundPage/>} />
       </Routes>
       <Footer/>
     </>

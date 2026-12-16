@@ -1,0 +1,23 @@
+.smartsec {
+    display: flex;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-content:center;
+    gap: 40px;
+    padding: 60px 8%;
+    background-color: #f4f6ed;
+}
+
+.smartdesc {
+    color: #666666;
+    font-size: 18px;
+    line-height: 1.6;
+    align-items: center;
+    justify-content: center;
+}
+
+.smartdiv {
+    display:inline;
+    align-items: center;
+    justify-content: center;
+}
