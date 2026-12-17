@@ -1,3 +1,31 @@
+# Chef Cherie
+
+**Cook Smarter. Eat Better. Life is Short.**
+
+Chef Cherie is a responsive React single-page application
+that allows users to discover recipes, manage kitchen
+ingredients, and save their favorite meals.
+
+The application integrates with TheMealDB public REST API
+and provides simulated authentication, personalized
+inventory management, and favorite recipe management.
+
+## Technology Stack
+
+- React and TypeScript
+- Vite
+- React Router
+- React Context API
+- TheMealDB REST API
+- HTML and CSS
+- React Icons
+- React Hot Toast
+- localStorage and sessionStorage
+- Vitest and React Testing Library
+- Oxlint
+- pnpm
+- Git and GitHub
+
 ## Authentication
 
 Chef Cherie implements a simulated client-side authentication
@@ -19,8 +47,8 @@ system using React Context and browser storage.
 
 ### Browser Storage
 
-- localStorage: Stores registered user information and password hashes.
-- sessionStorage: Stores the current authenticated user.
+- localStorage: Stores registered user information and password hashes, favorite recipe IDs, and kitchen inventory.
+- sessionStorage: Stores the current authenticated user and maintains the session across page refreshes.
 
 ### Authentication Architecture
 
@@ -57,6 +85,66 @@ for automated unit and component testing.
 The authentication tests cover registration, login, password
 hashing, session management, form validation and route guards.
 
+### My Kitchen Test Suite
+
+| Test File | Test Cases |
+|---|---:|
+| inventoryService.test.ts | 55 |
+| AddIngredientForm.test.tsx | 11 |
+| IngredientCard.test.tsx | 16 |
+| KitchenPage.test.tsx | 26 |
+| Total | 108 |
+
+The inventory tests cover ingredient management,
+quantity updates, duplicate handling, input validation,
+search, filtering, data persistence and user isolation.
+### Favorites Test Suite
+
+| Test Category | Test Cases |
+|---|---:|
+| Saving favorite recipes | 12 |
+| Removing favorite recipes | 6 |
+| Total | 18 |
+
+The favorites tests cover saving, removing, duplicate
+prevention, authentication errors, API failures,
+data persistence and user-specific favorites.
+
+### Meal API Test Suite
+
+| Test File | Test Cases |
+|---|---:|
+| MealDAO.test.tsx | 56 |
+| Total | 56 |
+
+The API tests cover HTTP requests, response mapping,
+error handling and recipe data retrieval.
+
+### Overall Test Summary
+
+| Test Suite | Test Cases |
+|---|---:|
+| Authentication | 37 |
+| My Kitchen | 108 |
+| Favorites | 18 |
+| Meal API | 56 |
+| **Total** | **219** |
+
+### Running Tests
+
+Run all automated tests:
+
+    pnpm exec vitest run
+
+Run code quality checks:
+
+    pnpm lint
+
+Create a production build:
+
+    pnpm build
+
+
 ## My Kitchen - Inventory Management
 My kitchen provides a centralized inventory management system that allows authenticated users to manage their available cooking ingredients. 
 
@@ -72,3 +160,68 @@ My kitchen provides a centralized inventory management system that allows authen
 - Maintain separate inventories for individual users.
 - Persist inventory data using browser localStorage.
 - Support responsive layouts for desktop and mobile devices.
+
+## Favorites Management
+
+The Favorites feature allows authenticated users to
+save and manage their favorite recipes.
+
+### Features
+
+- Save recipes using a heart button.
+- Prevent duplicate favorite recipes.
+- Remove recipes using a delete button.
+- Display a dynamic saved recipe count.
+- Maintain separate favorites for individual users.
+- Persist favorites using localStorage.
+- Display loading, error and empty states.
+- Navigate directly to recipe discovery.
+- Display toast notifications.
+- Support responsive recipe cards and hover effects.
+
+### Favorites Architecture
+
+| File | Responsibility |
+|---|---|
+| favoriteMealService.ts | Saves and removes favorites |
+| FavoritesPage.tsx | Displays saved recipes |
+| MealCard.tsx | Displays recipe cards and delete buttons |
+| MealSummaryCard.tsx | Displays recipe search cards |
+| FavoritesPage.css | Styles the Favorites page |
+| MealActions.css | Styles heart and delete buttons |
+| favoriteMealService.test.ts | Tests favorites functionality |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 24 recommended
+- pnpm
+- Git
+
+### Installation
+
+Clone the repository:
+
+    git clone https://github.com/Litholisk/publicAPI-SPA.git
+
+Navigate to the project directory:
+
+    cd publicAPI-SPA
+
+Install dependencies:
+
+    pnpm install
+
+Start the development server:
+
+    pnpm dev
+
+Open http://localhost:5173 in your browser.
+
+## Project Limitations
+
+- Authentication is simulated on the client side.
+- Browser storage is used instead of a database.
+- User data is specific to the browser.
+- Recipe data depends on TheMealDB API availability.
