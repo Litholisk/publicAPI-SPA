@@ -293,7 +293,6 @@ export async function getAllAreas(): Promise<string[]> {
 }
 
 export async function getAllCountries(): Promise<string[]> {
-    const strCountries: string[] = [];
 
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
 
