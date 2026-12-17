@@ -10,7 +10,9 @@ function MealSummaryCard({ meal, onClick }: MealSummaryCardProps) {
     const origin = meal.strArea ?? meal.strCountry;
 
     return (
-        <button onClick={() => onClick(meal.idMeal)}>
+        <button className="meal-summary-button"
+            onClick={() => onClick(meal.idMeal)}
+        >
             <article className="meal-summary-card">
                 <img
                     className="meal-summary-thumb"

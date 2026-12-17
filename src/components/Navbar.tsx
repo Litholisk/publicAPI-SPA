@@ -1,13 +1,18 @@
-import '../styles/Navbar.css'
-import { NavLink} from 'react-router-dom';
-import {useAuth} from '../hooks/useAuth';
+import { NavLink } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
+import '../styles/Navbar.css';
+
+import chefCherieImage from '../assets/chef-cherie.png';
 
 function Navbar(){
     const {user, isAuthenticated, logout} = useAuth();
     return (
         <nav className="navbar">
             <h2 className="navbar-logo">
-                <NavLink to="/"> 👨‍🍳 Chef Cherie</NavLink>
+                <NavLink to="/"> 
+                    <img src={chefCherieImage}/>
+                    Chef Cherie
+                 </NavLink>
             </h2>
             <ul className="navbar-links">
                 <li><NavLink to="/" end>Home</NavLink></li>

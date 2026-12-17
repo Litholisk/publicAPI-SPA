@@ -29,7 +29,7 @@ function SearchResultsGrid({ results, loading, error, onSelect }: SearchGridProp
     return (
         <section className="search-results-grid">
             {results.map(meal => (
-                <MealSummaryCard key={meal.idMeal} meal={meal} onClick={onSelect} />
+                <MealSummaryCard key={meal.idMeal} meal={meal} onClick={() => onSelect(meal.idMeal)} />
             ))}
         </section>
     );

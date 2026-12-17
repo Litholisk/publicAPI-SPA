@@ -31,7 +31,8 @@
     color: #2d5a3d;
 }
 
-.login-button,.logout-button {
+.login-button,
+.logout-button {
     background-color: #2d5a3d;
     color: white;
     border: none;
@@ -40,12 +41,23 @@
     cursor: pointer;
 }
 
-.login-button:hover, .logout-button:hover {
+.login-button:hover,
+.logout-button:hover {
     background-color: #1e402b;
 }
+
 .navbar-logo a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
     color: inherit;
+}
+
+.navbar-logo img {
+    height: 60px;
+    width: auto;
+    display: block;
 }
 
 .navbar-links a {
@@ -69,6 +81,7 @@
 .login-button .logout-button {
     text-decoration: none;
 }
+
 .navbar-user {
     font-size: 14px;
     font-weight: 500;
@@ -81,6 +94,7 @@
     font-family: inherit;
     font-size: inherit;
 }
+
 .navbar-auth {
     display: flex;
     align-items: center;
