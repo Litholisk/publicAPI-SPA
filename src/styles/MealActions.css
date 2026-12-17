@@ -1,0 +1,70 @@
+.meal-action-button {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #e63946;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s ease,
+                background 0.25s ease,
+                color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.meal-action-button:hover {
+    transform: scale(1.12);
+    background: #e63946;
+    color: white;
+    box-shadow: 0 6px 16px rgba(230, 57, 70, 0.3);
+}
+
+.meal-action-button:active {
+    transform: scale(0.92);
+}
+
+.meal-action-button:focus-visible {
+    outline: 2px solid #e63946;
+    outline-offset: 3px;
+}
+
+.meal-delete-button {
+    background: #fff1f2;
+    color: #dc3545;
+    font-size: 20px;
+}
+
+.meal-delete-button:hover {
+    background: #dc3545;
+    color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .meal-action-button {
+        transition: none;
+    }
+
+    .meal-action-button:hover,
+    .meal-action-button:active {
+        transform: none;
+    }
+}
+.mealCardTop,
+.meal-summary-card {
+    position: relative;
+}
+
+.mealCardTop .meal-action-button,
+.meal-summary-card .meal-action-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    padding: 0;
+    margin: 0;
+}

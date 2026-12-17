@@ -2,7 +2,7 @@ import type { MealSummary } from "../model/MealSummary";
 import "../styles/SearchResultsGrid.css";
 import {CiHeart} from 'react-icons/ci';
 import {saveMealToFavs} from '../services/favoriteMealService';
-
+import toast from "react-hot-toast";
 
 interface MealSummaryCardProps {
     meal: MealSummary;
@@ -14,9 +14,9 @@ function MealSummaryCard({ meal }: MealSummaryCardProps) {
 const handleSave = async () => {
     try {
         await saveMealToFavs(meal.strMeal);
-        alert("Meal saved to favorites");
+        toast.success("Recipe saved to favorites");
     } catch (error) {
-        alert(error instanceof Error ? error.message : "Could not save meal");
+        toast.error(error instanceof Error ? error.message : "Could not save meal");
     }
 };
     return (
@@ -30,7 +30,7 @@ const handleSave = async () => {
             <div className="meal-summary-info">
                 <h3>{meal.strMeal}</h3>
                 {origin && <p>{origin}</p>}
-                <button type="button" onClick={handleSave} aria-label="Add to favorites"><CiHeart/></button>
+                <button type="button" className="meal-action-button"onClick={handleSave} aria-label="Add to favorites" title="Add to favorites"><CiHeart/></button>
             </div>
         </article>
     );

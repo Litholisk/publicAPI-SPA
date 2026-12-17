@@ -4,7 +4,8 @@ import { getSession, getUsers} from "../services/authService.ts"
 import { getMealById } from "../DAOs/MealDAO.tsx"
 import { useEffect, useState } from "react";
 import { removeMealFromFavs} from '../services/favoriteMealService.ts';
-
+import {Link} from "react-router-dom";
+import toast from 'react-hot-toast';
 interface FavoriteMeal extends MealCardProps{
     id: number;
 }
@@ -61,8 +62,9 @@ function FavoritesPage() {
         setMeals((previousMeals) =>
             previousMeals.filter((meal) => meal.id !== id)
         );
+        toast.success("Recipe removed from favorites!");
     } catch (error) {
-        alert(
+        toast.error(
             error instanceof Error
                 ? error.message
                 : "Could not remove favorite"
@@ -71,10 +73,41 @@ function FavoritesPage() {
     };
 
 
-    if (loading) return <p>Loading...</p>;
-    if (error) return <p>{error}</p>;
-    if (meals.length === 0) return <p>No favorites yet.</p>;
+    return (
+    <section className="favorites-page">
+        <div className="favorites-header">
+            <h1>Your Favorite Recipes</h1>
+            <p>Keep all the recipes you love in one place.</p>
 
-    return <MealGrid meals={meals} onRemove={handleRemove}/>;
+            {!loading && !error && (
+                <span className="favorites-count">
+                    {meals.length} saved {meals.length === 1 ? "recipe" : "recipes"}
+                </span>
+            )}
+        </div>
+
+        {loading ? (
+            <p className="favorites-message">
+                Loading your favorite recipes...
+            </p>
+        ) : error ? (
+            <p className="favorites-error" role="alert">
+                {error}
+            </p>
+        ) : meals.length === 0 ? (
+            <div className="favorites-empty">
+                <span className="favorites-empty-icon">♡</span>
+                <h2>No favorites yet</h2>
+                <p>Discover delicious recipes and save the ones you love.</p>
+
+                <Link to="/recipes" className="favorites-browse-button">
+                    Browse Recipes
+                </Link>
+            </div>
+        ) : (
+            <MealGrid meals={meals} onRemove={handleRemove} />
+        )}
+    </section>
+);
 }
 export default FavoritesPage;
