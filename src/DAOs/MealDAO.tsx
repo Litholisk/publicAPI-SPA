@@ -295,7 +295,7 @@ export async function getAllAreas(): Promise<string[]> {
 export async function getAllCountries(): Promise<string[]> {
     const strCountries: string[] = [];
 
-    const response = await fetch(`themealdb.com/api/json/v1/1/list.php?a=list`);
+    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
 
     if (!response.ok) {
         throw new Error(`Not found (Status: ${response.status})`);
