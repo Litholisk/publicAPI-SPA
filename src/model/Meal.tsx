@@ -1,3 +1,4 @@
+//represents a cleaned response from the meal API
 export interface Meal {
     
     idMeal: number;
@@ -15,7 +16,6 @@ export interface Meal {
     strSource: string;
     strImageSource: string;
     strCreativeCommonsConfirmed: string;
-    dateModified: Date;
+    dateModified: Date | null;
 
-  
 }

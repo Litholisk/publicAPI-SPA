@@ -1,0 +1,185 @@
+.recipes-page {
+    --green-900: #203e2b;
+    --green-700: #2d5a3d;
+    --green-500: #52734d;
+    --green-300: #a3b899;
+    --green-200: #d4e2d0;
+    --green-100: #edf3eb;
+    --green-50: #f8faf5;
+    --ink: #26332b;
+
+    margin: 0 10%;
+    padding: 40px 0 24px;
+    color: var(--ink);
+}
+
+/* Heading */
+.recipes-page h1 {
+    margin: 0 0 24px;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--green-900);
+}
+
+/* Search bar spans the full width of the section */
+.recipes-page .search-bar {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.recipes-page .search-bar form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px;
+    box-sizing: border-box;
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    border-radius: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.recipes-page .search-bar form:focus-within {
+    border-color: var(--green-300);
+    box-shadow: 0 0 0 4px var(--green-100);
+}
+
+.recipes-page .search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+}
+
+.recipes-page .search-bar input::placeholder {
+    color: var(--green-500);
+    opacity: 0.7;
+}
+
+.recipes-page .search-button {
+    padding: 10px 22px;
+    border-radius: 10px;
+    background-color: var(--green-700);
+    font: inherit;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.recipes-page .search-button:hover {
+    background-color: var(--green-900);
+}
+
+/* Three dropdown filters, each one third of the row */
+.recipes-filters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.recipes-filters>* {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dropdown-filter .drop {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green-500);
+}
+
+/* react-select parts (classNamePrefix="filter") */
+.dropdown-filter .filter__control {
+    min-height: 44px;
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    border-radius: 12px;
+    box-shadow: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dropdown-filter .filter__control:hover {
+    border-color: var(--green-300);
+}
+
+.dropdown-filter .filter__control--is-focused {
+    border-color: var(--green-300);
+    box-shadow: 0 0 0 4px var(--green-100);
+}
+
+.dropdown-filter .filter__placeholder {
+    color: var(--green-500);
+    opacity: 0.7;
+}
+
+.dropdown-filter .filter__indicator-separator {
+    background-color: var(--green-200);
+}
+
+.dropdown-filter .filter__indicator {
+    color: var(--green-300);
+}
+
+.dropdown-filter .filter__indicator:hover {
+    color: var(--green-500);
+}
+
+.dropdown-filter .filter__multi-value {
+    background: var(--green-100);
+    border-radius: 999px;
+    padding-left: 4px;
+}
+
+.dropdown-filter .filter__multi-value__label {
+    color: var(--green-700);
+}
+
+.dropdown-filter .filter__multi-value__remove {
+    border-radius: 999px;
+    color: var(--green-500);
+}
+
+.dropdown-filter .filter__multi-value__remove:hover {
+    background: var(--green-200);
+    color: var(--green-900);
+}
+
+.dropdown-filter .filter__menu {
+    margin-top: 6px;
+    border: 1px solid var(--green-200);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(32, 62, 43, 0.08);
+    overflow: hidden;
+    z-index: 10;
+}
+
+.dropdown-filter .filter__option {
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.dropdown-filter .filter__option--is-focused {
+    background: var(--green-50);
+}
+
+.dropdown-filter .filter__option:active {
+    background: var(--green-100);
+}
+
+@media (max-width: 768px) {
+    .recipes-filters {
+        flex-direction: column;
+    }
+}

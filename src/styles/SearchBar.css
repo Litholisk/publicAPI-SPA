@@ -1,0 +1,17 @@
+.search-button {
+    background-color: #2d5a3d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;   
+}
+
+.search-button:hover {
+    background-color: #1e402b;
+}
+
+.search-bar {
+    border: none;
+    display: inline;
+}

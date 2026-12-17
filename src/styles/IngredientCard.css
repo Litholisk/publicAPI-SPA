@@ -1,0 +1,195 @@
+
+.ingredient-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.ingredient-card:hover {
+    border-color: #a3b899;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.ingredient-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ingredient-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #26332b;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.ingredient-info p {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+}
+
+
+.ingredient-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.ingredient-quantity span {
+    min-width: 60px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+    overflow-wrap: anywhere;
+}
+
+
+.ingredient-quantity button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    color: #52734d;
+    background-color: #edf3eb;
+    border: 1px solid #d4e2d0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.ingredient-quantity button:hover:not(:disabled) {
+    background-color: #52734d;
+    color: #ffffff;
+}
+
+.ingredient-quantity button:disabled {
+    background-color: #f3f4f6;
+    color: #9ca3af;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+}
+
+
+.out-of-stock {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.edit-ingredient-button,
+.delete-ingredient-button {
+    padding: 9px 16px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+
+.edit-ingredient-button {
+    color: #52734d;
+    background-color: #edf3eb;
+    border: 1px solid #d4e2d0;
+    margin-left: auto;
+}
+
+.edit-ingredient-button:hover {
+    background-color: #52734d;
+    color: #ffffff;
+}
+
+.delete-ingredient-button {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.delete-ingredient-button:hover {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+
+
+.ingredient-quantity button:focus-visible,
+.edit-ingredient-button:focus-visible,
+.delete-ingredient-button:focus-visible {
+    outline: 3px solid #a3b899;
+    outline-offset: 3px;
+}
+
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+    .ingredient-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .ingredient-info {
+        flex-basis: 100%;
+    }
+
+    .ingredient-info h3 {
+        font-size: 16px;
+    }
+
+    .ingredient-quantity {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .ingredient-quantity button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .edit-ingredient-button,
+    .delete-ingredient-button {
+        flex: 1;
+        min-height: 44px;
+        margin: 0;
+    }
+
+    .out-of-stock {
+        text-align: center;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ingredient-card,
+    .ingredient-quantity button,
+    .edit-ingredient-button,
+    .delete-ingredient-button {
+        transition: none;
+    }
+}

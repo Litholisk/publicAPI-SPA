@@ -1,0 +1,202 @@
+.gridDisplay {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    align-items: center;
+    gap: 40px;
+    padding: 60px 8%;
+    background-color: #f4f6ed;
+}
+
+.gridDisplay .mealCardContainer {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gridDisplay .mealCardTop {
+    position: relative;
+    width: 100%;
+}
+
+.gridDisplay .mealCardTop img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.gridDisplay .mealCardBottom {
+    padding: 12px;
+    text-align: center;
+}
+.favorites-page {
+    min-height: 75vh;
+    background-color: #f4f6ed;
+    padding: 40px 8% 60px;
+}
+
+/* Page heading */
+.favorites-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.favorites-header h1 {
+    font-size: 36px;
+    color: #294b35;
+    margin-bottom: 12px;
+}
+
+.favorites-header p {
+    color: #68776a;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* Saved recipe count */
+.favorites-count {
+    display: inline-block;
+    background-color: #e0eadb;
+    color: #315d3b;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Recipe grid */
+.favorites-page .gridDisplay {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 280px));
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+}
+
+/* Recipe cards */
+.gridDisplay .mealCardContainer {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.gridDisplay .mealCardContainer:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.gridDisplay .mealCardTop {
+    position: relative;
+    width: 100%;
+}
+
+.gridDisplay .mealCardTop img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.gridDisplay .mealCardBottom {
+    padding: 18px;
+    text-align: center;
+}
+
+.gridDisplay .mealCardName {
+    font-size: 17px;
+    color: #294b35;
+    margin: 0;
+}
+
+/* Empty favorites */
+.favorites-empty {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 50px 25px;
+    text-align: center;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.favorites-empty-icon {
+    display: block;
+    font-size: 65px;
+    color: #e63946;
+    margin-bottom: 15px;
+}
+
+.favorites-empty h2 {
+    color: #294b35;
+    margin-bottom: 12px;
+}
+
+.favorites-empty p {
+    color: #68776a;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Browse Recipes button */
+.favorites-browse-button {
+    display: inline-block;
+    padding: 12px 26px;
+    background-color: #294b35;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.25s ease;
+}
+
+.favorites-browse-button:hover {
+    background-color: #3e684b;
+    color: white;
+}
+
+/* Loading and error messages */
+.favorites-message,
+.favorites-error {
+    text-align: center;
+    padding: 30px;
+}
+
+.favorites-error {
+    color: #dc3545;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .favorites-page {
+        padding: 25px 5%;
+    }
+
+    .favorites-header h1 {
+        font-size: 28px;
+    }
+
+    .favorites-page .gridDisplay {
+        grid-template-columns: minmax(0, 340px);
+        gap: 20px;
+    }
+
+    .favorites-empty {
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gridDisplay .mealCardContainer {
+        transition: none;
+    }
+
+    .gridDisplay .mealCardContainer:hover {
+        transform: none;
+    }
+}
