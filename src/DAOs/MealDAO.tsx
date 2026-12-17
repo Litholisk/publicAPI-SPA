@@ -4,8 +4,6 @@ import type { MealAPIRaw } from "../model/MealAPIRaw";
 import type { MealSummary } from "../model/MealSummary";
 
 export async function getMealsByName(name: string): Promise<Meal[]> {
-    const strIngredients: string[] = [];
-    const strMeasures: string[] = [];
 
     const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(name)}`);
 
@@ -294,8 +292,10 @@ export async function getAllAreas(): Promise<string[]> {
 
 }
 
-async function getAllCountries(): Promise<string[]> {
-    const response = await fetch(`https://www.https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
+export async function getAllCountries(): Promise<string[]> {
+    const strCountries: string[] = [];
+
+    const response = await fetch(`https://www.themealdb.com/api/json/v1/1/list.php?a=list`);
 
     if (!response.ok) {
         throw new Error(`Not found (Status: ${response.status})`);
