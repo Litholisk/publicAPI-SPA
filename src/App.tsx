@@ -10,10 +10,12 @@ import LoginPage from './pages/LoginPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
 import RecipesPage from './pages/RecipesPage.tsx'
 import SignupPage from './pages/SignupPage.tsx'
+import {Toaster} from "react-hot-toast";
 
 function App() {
   return(
     <>
+    <Toaster position="top-right"/>
       <Navbar/>
       <Routes>
         <Route path="/" element={<HomePage/>}/>

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { saveMealToFavs } from "./favoriteMealService.ts";
+import { saveMealToFavs, removeMealFromFavs } from "./favoriteMealService.ts";
 import { getUsers, saveUsers, saveSession } from "./authService.ts";
 import { getMealsByName } from "../DAOs/MealDAO.tsx";
 import type { StoredUser } from "../model/User";
@@ -166,4 +166,78 @@ describe("saveMealToFavs", () => {
             expect(local.setItem).not.toHaveBeenCalled();
         });
     });
+
+    describe("removeMealFromFavs", () => {
+    let local: ReturnType<typeof createStorage>;
+
+    beforeEach(() => {
+        local = createStorage();
+        vi.stubGlobal("localStorage", local);
+        vi.stubGlobal("sessionStorage", createStorage());
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    function arrange(...users: StoredUser[]) {
+        saveUsers(users);
+        logIn(users[0]);
+        local.setItem.mockClear();
+    }
+
+    it("removes an existing favorite", () => {
+        arrange(makeUser({ favoriteMeals: [52772] }));
+
+        removeMealFromFavs(52772);
+
+        expect(favoritesOf("user-1")).toEqual([]);
+    });
+
+    it("removes only the selected favorite", () => {
+        arrange(makeUser({ favoriteMeals: [111, 222, 333] }));
+
+        removeMealFromFavs(222);
+
+        expect(favoritesOf("user-1")).toEqual([111, 333]);
+    });
+
+    it("keeps favorites unchanged when meal does not exist", () => {
+        arrange(makeUser({ favoriteMeals: [111, 222] }));
+
+        removeMealFromFavs(999);
+
+        expect(favoritesOf("user-1")).toEqual([111, 222]);
+    });
+
+    it("does not change another user's favorites", () => {
+        const other = makeUser({
+            id: "user-2",
+            email: "other@example.com",
+            favoriteMeals: [111, 999],
+        });
+
+        arrange(makeUser({ favoriteMeals: [111] }), other);
+
+        removeMealFromFavs(111);
+
+        expect(favoritesOf("user-1")).toEqual([]);
+        expect(favoritesOf("user-2")).toEqual([111, 999]);
+    });
+
+    it("throws when nobody is logged in", () => {
+        saveUsers([makeUser({ favoriteMeals: [111] })]);
+
+        expect(() => removeMealFromFavs(111)).toThrow();
+    });
+
+    it("persists the updated favorites in localStorage", () => {
+        arrange(makeUser({ favoriteMeals: [111, 222] }));
+
+        removeMealFromFavs(111);
+
+        expect(local.setItem).toHaveBeenCalled();
+        expect(favoritesOf("user-1")).toEqual([222]);
+    });
+});
 });
