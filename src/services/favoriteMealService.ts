@@ -1,6 +1,5 @@
-
-import { getSession, getUsers, saveUsers } from "./authService.ts"
-import { getMealsByName } from "../DAOs/MealDAO.tsx"
+import { getMealsByName } from "../DAOs/MealDAO.tsx";
+import { getSession, getUsers, saveUsers } from "./authService.ts";
 
 
 export async function saveMealToFavs(name: string) {
