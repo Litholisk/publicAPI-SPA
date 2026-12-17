@@ -191,6 +191,54 @@ save and manage their favorite recipes.
 | MealActions.css | Styles heart and delete buttons |
 | favoriteMealService.test.ts | Tests favorites functionality |
 
+## Recipe Discovery - Search and Filtering
+
+The Recipes page allows users to discover recipes from
+TheMealDB by searching by name and filtering by category,
+cuisine and ingredient, then viewing full recipe details.
+
+### Features
+
+- Search recipes by name.
+- Filter recipes by categories, cuisines and ingredients.
+- Select multiple values in each filter using searchable dropdowns.
+- Load filter options dynamically from TheMealDB API.
+- Combine search terms and filters to narrow results.
+- Debounce searches to reduce unnecessary API requests.
+- Display results in a responsive recipe card grid.
+- View recipe details in a popup, including ingredients,
+  measurements, instructions, tags, YouTube and source links.
+- Close the popup with the close button, the Escape key or
+  by clicking outside it.
+- Display loading, error and empty states.
+
+### Search Behavior
+
+- With a search term, recipes are retrieved by name and then
+  narrowed by any selected filters.
+- With filters only, the selected values within each filter
+  are combined, and the results are intersected across filters.
+- Filter options load independently, so one failed request
+  does not prevent the others from displaying.
+
+### Recipe Discovery Architecture
+
+| File | Responsibility |
+|---|---|
+| RecipesPage.tsx | Manages search criteria and the selected recipe |
+| SearchBar.tsx | Handles search form submission |
+| DropdownFilter.tsx | Displays multi-select filter dropdowns |
+| SearchResultsGrid.tsx | Displays search results and status messages |
+| MealSummaryCard.tsx | Displays recipe result cards |
+| Modal.tsx | Displays an accessible dialog |
+| MealDetailsPopup.tsx | Displays full recipe details |
+| mealSearchService.ts | Runs searches and loads filter options |
+| useMealSearch.ts | Manages search results, loading and error states |
+| useFilterOptions.ts | Loads category, cuisine and ingredient options |
+| useMealDetails.ts | Loads details for the selected recipe |
+| MealSearchCriteria.ts | Defines the search criteria model |
+| FilterOptions.ts | Defines the filter options model |
+
 ## Getting Started
 
 ### Prerequisites
