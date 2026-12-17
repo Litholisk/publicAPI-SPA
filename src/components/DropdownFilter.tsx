@@ -24,7 +24,7 @@ function DropdownFilter({ label, options, onChange }: DropdownFilterProps) {
     };
 
     return (
-        <div>
+        <div className="dropdown-filter">
             <label className="drop" htmlFor={inputId}>{label}</label>
             <Select<Option, true>
                 inputId={inputId}
@@ -33,6 +33,7 @@ function DropdownFilter({ label, options, onChange }: DropdownFilterProps) {
                 value={selected}
                 onChange={handleChange}
                 closeMenuOnSelect={false}
+                classNamePrefix="filter"
                 placeholder={`Select ${label.toLowerCase()}...`}
             />
         </div>

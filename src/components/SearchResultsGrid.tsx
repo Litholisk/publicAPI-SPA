@@ -6,9 +6,10 @@ interface SearchGridProps {
     results: MealSummary[];
     loading: boolean;
     error: string | null;
+    onSelect: (mealId: number) => void;
 }
 
-function SearchResultsGrid({ results, loading, error }: SearchGridProps) {
+function SearchResultsGrid({ results, loading, error, onSelect }: SearchGridProps) {
     if (error) {
         return <p className="search-results-status search-results-error">{error}</p>;
     }
@@ -28,7 +29,7 @@ function SearchResultsGrid({ results, loading, error }: SearchGridProps) {
     return (
         <section className="search-results-grid">
             {results.map(meal => (
-                <MealSummaryCard key={meal.idMeal} meal={meal} />
+                <MealSummaryCard key={meal.idMeal} meal={meal} onClick={() => onSelect(meal.idMeal)} />
             ))}
         </section>
     );
