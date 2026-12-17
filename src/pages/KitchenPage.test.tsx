@@ -644,14 +644,13 @@ describe("KitchenPage", () => {
         expectSummaryValue("Total Ingredients", 3);
     });
     
-    it("should provide a link to recipe recommendations", () => {
+    it("should provide a link to browse recipes", () => {
     renderKitchenPage();
 
     const link = screen.getByRole("link", {
-        name: "Find Recipes"
+        name: "Browse Recipes"
     });
 
-    expect(link.getAttribute("href")).toBe("/recommendations");
+    expect(link.getAttribute("href")).toBe("/recipes");
     });
-
 });

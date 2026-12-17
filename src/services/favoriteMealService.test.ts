@@ -5,7 +5,7 @@ import { getMealsByName } from "../DAOs/MealDAO.tsx";
 import type { StoredUser } from "../model/User";
 
 // Only the DAO (network) is mocked. authService is real, so persistence is really tested.
-vi.mock("../DAOs/MealDAO.tsx", () => ({ getMealByName: vi.fn() }));
+vi.mock("../DAOs/MealDAO.tsx", () => ({ getMealsByName: vi.fn() }));
 
 const mockGetMealByName = vi.mocked(getMealsByName);
 

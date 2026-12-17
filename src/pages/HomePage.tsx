@@ -47,11 +47,11 @@ function HomePage(){
                             buttonText="Manage Kitchen"
                             path="/kitchen"
                 />
-                <FeatureCard icon="🥘"
-                            title="What can I cook?"
-                            description="Find recipes using ingredients you already have."
-                            buttonText="Find Meals"
-                            path="/recommendations"
+                <FeatureCard icon="❤️"
+                            title="Your Favorites"
+                            description="Save your favorite recipes and access them anytime."
+                            buttonText="View Favorites"
+                            path="/favorites"
                 />                    
             </div>
         </section>
