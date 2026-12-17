@@ -1,5 +1,8 @@
 import type { MealSummary } from "../model/MealSummary";
 import "../styles/SearchResultsGrid.css";
+import {CiHeart} from 'react-icons/ci';
+import {saveMealToFavs} from '../services/favoriteMealService';
+
 
 interface MealSummaryCardProps {
     meal: MealSummary;
@@ -9,6 +12,15 @@ interface MealSummaryCardProps {
 function MealSummaryCard({ meal, onClick }: MealSummaryCardProps) {
     const origin = meal.strArea ?? meal.strCountry;
 
+    const handleSave = async () => {
+        try {
+            await saveMealToFavs(meal.strMeal);
+            alert("Meal saved to favorites");
+        } catch (error) {
+            alert(error instanceof Error ? error.message : "Could not save meal");
+        }
+    };
+  
     return (
         <button className="meal-summary-button"
             onClick={() => onClick(meal.idMeal)}
@@ -23,6 +35,7 @@ function MealSummaryCard({ meal, onClick }: MealSummaryCardProps) {
                 <div className="meal-summary-info">
                     <h3>{meal.strMeal}</h3>
                     {origin && <p>{origin}</p>}
+                    <button type="button" onClick={handleSave} aria-label="Add to favorites"><CiHeart/></button>
                 </div>
             </article>
         </button>

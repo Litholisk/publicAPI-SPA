@@ -7,3 +7,27 @@
     background-color: #f4f6ed;
 }
 
+.gridDisplay .mealCardContainer {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gridDisplay .mealCardTop {
+    position: relative;
+    width: 100%;
+}
+
+.gridDisplay .mealCardTop img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.gridDisplay .mealCardBottom {
+    padding: 12px;
+    text-align: center;
+}
+
