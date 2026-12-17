@@ -72,3 +72,9 @@ My kitchen provides a centralized inventory management system that allows authen
 - Maintain separate inventories for individual users.
 - Persist inventory data using browser localStorage.
 - Support responsive layouts for desktop and mobile devices.
+- Add and remove favorite meals.
+
+### API Endpoints
+- Utilizes MealDB to gather data from various endpoints about meals.
+- Can get meals by name, ID, catagory, area, ingredients, and first letter.
+- Can also gather lists of all ingredients, countries, areas and categories.
